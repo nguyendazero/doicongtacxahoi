@@ -9,7 +9,7 @@ import { cohorts } from './data/groupData';
 /** Main App component - Single page scroll layout with routing */
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/doicongtacxahoi">
       <div className="min-h-screen bg-white dark:bg-gray-950">
         <Routes>
           {/* Home page - single page layout */}
