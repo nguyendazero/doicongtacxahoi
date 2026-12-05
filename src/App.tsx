@@ -1,31 +1,37 @@
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
 import GroupIntroduction from './components/GroupIntroduction';
 import CohortSection from './components/CohortSection';
-import ExecutiveBoardSection from './components/ExecutiveBoardSection';
 import Footer from './components/Footer';
-import { cohorts, executiveBoard } from './data/groupData';
+import ExecutiveBoardPage from './pages/ExecutiveBoardPage';
+import { cohorts } from './data/groupData';
 
-/** Main App component - Single page scroll layout */
+/** Main App component - Single page scroll layout with routing */
 function App() {
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-950">
-      {/* Header - Hero section */}
-      <Header />
+    <BrowserRouter>
+      <div className="min-h-screen bg-white dark:bg-gray-950">
+        <Routes>
+          {/* Home page - single page layout */}
+          <Route
+            path="/"
+            element={
+              <>
+                <Header />
+                <GroupIntroduction />
+                {cohorts.map((cohort) => (
+                  <CohortSection key={cohort.id} cohort={cohort} />
+                ))}
+                <Footer />
+              </>
+            }
+          />
 
-      {/* Group Introduction */}
-      <GroupIntroduction />
-
-      {/* Cohort Sections - 5 khóa */}
-      {cohorts.map((cohort) => (
-        <CohortSection key={cohort.id} cohort={cohort} />
-      ))}
-
-      {/* Executive Board Section - Ban Chủ Nhiệm */}
-      <ExecutiveBoardSection members={executiveBoard} />
-
-      {/* Footer */}
-      <Footer />
-    </div>
+          {/* Executive Board page */}
+          <Route path="/ban-chu-nhiem" element={<ExecutiveBoardPage />} />
+        </Routes>
+      </div>
+    </BrowserRouter>
   );
 }
 

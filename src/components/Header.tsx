@@ -1,11 +1,12 @@
+import { Link } from 'react-router-dom';
 import { groupInfo } from '../data/groupData';
 
 /** Header - Phần đầu trang với tên nhóm, slogan, navigation anchors */
 export default function Header() {
   const cohortIds = ['khoa-1', 'khoa-2', 'khoa-3', 'khoa-4', 'khoa-5'];
   const navItems = [
-    ...cohortIds.map((id, index) => ({ href: `#${id}`, label: `Khóa ${index + 1}` })),
-    { href: '#ban-chu-nhiem', label: 'Ban Chủ Nhiệm' },
+    ...cohortIds.map((id, index) => ({ href: `#${id}`, label: `Khóa ${index + 1}`, isAnchor: true })),
+    { href: '/ban-chu-nhiem', label: 'Ban Chủ Nhiệm', isAnchor: false },
   ];
 
   return (
@@ -54,13 +55,23 @@ export default function Header() {
         {/* Navigation anchors */}
         <nav className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8" aria-label="Điều hướng các khóa">
           {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-amber-600 dark:hover:text-amber-400 transition-colors rounded-full bg-white/60 dark:bg-gray-800/60 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:border-amber-300 dark:hover:border-amber-700"
-            >
-              {item.label}
-            </a>
+            item.isAnchor ? (
+              <a
+                key={item.href}
+                href={item.href}
+                className="px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-amber-600 dark:hover:text-amber-400 transition-colors rounded-full bg-white/60 dark:bg-gray-800/60 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:border-amber-300 dark:hover:border-amber-700"
+              >
+                {item.label}
+              </a>
+            ) : (
+              <Link
+                key={item.href}
+                to={item.href}
+                className="px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-amber-600 dark:hover:text-amber-400 transition-colors rounded-full bg-white/60 dark:bg-gray-800/60 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:border-amber-300 dark:hover:border-amber-700"
+              >
+                {item.label}
+              </Link>
+            )
           ))}
         </nav>
 
