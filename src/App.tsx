@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { HashRouter, Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
 import GroupIntroduction from './components/GroupIntroduction';
 import CohortSection from './components/CohortSection';
@@ -9,7 +9,7 @@ import { cohorts } from './data/groupData';
 /** Main App component - Single page scroll layout with routing */
 function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <div className="min-h-screen bg-white dark:bg-gray-950">
         <Routes>
           {/* Home page - single page layout */}
@@ -31,7 +31,7 @@ function App() {
           <Route path="/ban-chu-nhiem" element={<ExecutiveBoardPage />} />
         </Routes>
       </div>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 
