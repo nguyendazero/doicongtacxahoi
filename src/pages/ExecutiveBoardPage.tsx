@@ -140,24 +140,24 @@ interface ExecutiveMemberCardProps {
 }
 
 function ExecutiveMemberCard({ member, index, size = 'normal', isTeamLeader = false, isViceLeader = false }: ExecutiveMemberCardProps) {
-  // Size configurations
+  // Size configurations (avatar height only, width is always 100%)
   const sizeConfig = {
     normal: {
-      avatar: 'w-32 h-32 sm:w-36 sm:h-36',
+      avatarHeight: 'h-40 sm:h-48',
       name: 'text-base sm:text-lg',
       position: 'text-xs sm:text-sm',
       cohort: 'text-xs',
       card: 'max-w-xs',
     },
     large: {
-      avatar: 'w-40 h-40 sm:w-44 sm:h-44',
+      avatarHeight: 'h-48 sm:h-56',
       name: 'text-lg sm:text-xl',
       position: 'text-sm',
       cohort: 'text-xs sm:text-sm',
       card: 'max-w-sm',
     },
     xlarge: {
-      avatar: 'w-48 h-48 sm:w-56 sm:h-56',
+      avatarHeight: 'h-56 sm:h-64',
       name: 'text-xl sm:text-2xl',
       position: 'text-base',
       cohort: 'text-sm',
@@ -172,9 +172,9 @@ function ExecutiveMemberCard({ member, index, size = 'normal', isTeamLeader = fa
       className={`group relative ${cfg.card} mx-auto bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 animate-fade-in-up ${isTeamLeader ? 'scale-105 z-10' : ''} ${isViceLeader ? 'self-end' : ''}`}
       style={{ animationDelay: `${index * 100}ms` }}
     >
-      {/* Avatar */}
+      {/* Avatar - Full width */}
       <div className="relative overflow-hidden bg-gradient-to-br from-amber-100 to-emerald-100 dark:from-amber-900/20 dark:to-emerald-900/20">
-        <div className={`aspect-square ${cfg.avatar} mx-auto`}>
+        <div className={`w-full ${cfg.avatarHeight}`}>
           <img
             src={member.avatar}
             alt={`${member.name} - ${member.position}`}
@@ -191,8 +191,8 @@ function ExecutiveMemberCard({ member, index, size = 'normal', isTeamLeader = fa
           </div>
         </div>
 
-        {/* Position badge */}
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 mb-3 px-3 py-1.5 text-xs font-semibold text-white bg-amber-600/95 backdrop-blur-sm rounded-full shadow-lg whitespace-nowrap max-w-[90%]">
+        {/* Position badge - overlay on image */}
+        <div className="absolute bottom-0 left-0 right-0 mb-3 px-3 py-1.5 text-xs font-semibold text-white bg-amber-600/95 backdrop-blur-sm rounded-full shadow-lg whitespace-nowrap max-w-[90%] mx-auto text-center">
           {member.position}
         </div>
 
