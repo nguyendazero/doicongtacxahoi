@@ -43,7 +43,7 @@ export const groupInfo: GroupInfo = {
   qua 25 khóa đã và đang gắn bó với đội. Mời bạn cùng duyệt qua hành trình 25 năm đầy cảm xúc!`,
   foundedYear: 2002,
   anniversaryYear: 25,
-  mainImage: '/background.jpg',
+  mainImage: 'background.jpg',
   mainImageAlt: 'Đội Công tác Xã hội - 25 năm tuổi',
 };
 
