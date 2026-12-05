@@ -1,8 +1,9 @@
 import Header from './components/Header';
 import GroupIntroduction from './components/GroupIntroduction';
 import CohortSection from './components/CohortSection';
+import ExecutiveBoardSection from './components/ExecutiveBoardSection';
 import Footer from './components/Footer';
-import { cohorts } from './data/groupData';
+import { cohorts, executiveBoard } from './data/groupData';
 
 /** Main App component - Single page scroll layout */
 function App() {
@@ -18,6 +19,9 @@ function App() {
       {cohorts.map((cohort) => (
         <CohortSection key={cohort.id} cohort={cohort} />
       ))}
+
+      {/* Executive Board Section - Ban Chủ Nhiệm */}
+      <ExecutiveBoardSection members={executiveBoard} />
 
       {/* Footer */}
       <Footer />

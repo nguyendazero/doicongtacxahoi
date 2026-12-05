@@ -12,6 +12,15 @@ export interface Member {
   avatarFallback?: string; // Placeholder text nếu ảnh lỗi
 }
 
+export interface ExecutiveMember {
+  id: string;
+  name: string;
+  position: string;        // Vị trí trong Ban Chủ Nhiệm (VD: "Chủ nhiệm", "Phó chủ nhiệm")
+  cohort: string;          // Lớp / Khóa (VD: "Khóa 1", "Khóa 3")
+  avatar: string;          // Đường dẫn ảnh
+  avatarFallback?: string; // Placeholder text nếu ảnh lỗi
+}
+
 export interface Cohort {
   id: string;
   name: string;            // Tên khóa (VD: "Khóa 1 - Năm 2000")
@@ -138,3 +147,14 @@ export const cohortColors: Record<string, { primary: string; light: string; dark
   violet: { primary: 'violet-600', light: 'violet-100', dark: 'violet-800' },
   rose: { primary: 'rose-600', light: 'rose-100', dark: 'rose-800' },
 };
+
+/** Dữ liệu Ban Chủ Nhiệm (PLACEHOLDER - THAY THẾ KHI CÓ DỮ LIỆU THỰC) */
+export const executiveBoard: ExecutiveMember[] = [
+  { id: 'ex-1', name: 'Đang cập nhật', position: 'Chủ nhiệm', cohort: 'Khóa X', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'CN' },
+  { id: 'ex-2', name: 'Đang cập nhật', position: 'Phó chủ nhiệm', cohort: 'Khóa X', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'PCN' },
+  { id: 'ex-3', name: 'Đang cập nhật', position: 'Thư ký', cohort: 'Khóa X', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'TK' },
+  { id: 'ex-4', name: 'Đang cập nhật', position: 'Ủy viên', cohort: 'Khóa X', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'UV1' },
+  { id: 'ex-5', name: 'Đang cập nhật', position: 'Ủy viên', cohort: 'Khóa X', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'UV2' },
+  { id: 'ex-6', name: 'Đang cập nhật', position: 'Ủy viên', cohort: 'Khóa X', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'UV3' },
+  { id: 'ex-7', name: 'Đang cập nhật', position: 'Ủy viên', cohort: 'Khóa X', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'UV4' },
+];

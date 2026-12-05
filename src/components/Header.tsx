@@ -3,6 +3,10 @@ import { groupInfo } from '../data/groupData';
 /** Header - Phần đầu trang với tên nhóm, slogan, navigation anchors */
 export default function Header() {
   const cohortIds = ['khoa-1', 'khoa-2', 'khoa-3', 'khoa-4', 'khoa-5'];
+  const navItems = [
+    ...cohortIds.map((id, index) => ({ href: `#${id}`, label: `Khóa ${index + 1}` })),
+    { href: '#ban-chu-nhiem', label: 'Ban Chủ Nhiệm' },
+  ];
 
   return (
     <header className="relative min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-amber-50 via-white to-emerald-50 dark:from-amber-900/20 dark:via-gray-900 dark:to-emerald-900/20 px-4 sm:px-6 lg:px-8">
@@ -49,13 +53,13 @@ export default function Header() {
 
         {/* Navigation anchors */}
         <nav className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8" aria-label="Điều hướng các khóa">
-          {cohortIds.map((id, index) => (
+          {navItems.map((item) => (
             <a
-              key={id}
-              href={`#${id}`}
+              key={item.href}
+              href={item.href}
               className="px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-amber-600 dark:hover:text-amber-400 transition-colors rounded-full bg-white/60 dark:bg-gray-800/60 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:border-amber-300 dark:hover:border-amber-700"
             >
-              Khóa {index + 1}
+              {item.label}
             </a>
           ))}
         </nav>
