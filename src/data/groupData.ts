@@ -52,7 +52,7 @@ export const groupInfo: GroupInfo = {
   qua 25 khóa đã và đang gắn bó với đội. Mời bạn cùng duyệt qua hành trình 25 năm đầy cảm xúc!`,
   foundedYear: 2002,
   anniversaryYear: 25,
-  mainImage: 'background.jpg',
+  mainImage: '/doicongtacxahoi/background.jpg',
   mainImageAlt: 'Đội Công tác Xã hội - 25 năm tuổi',
 };
 
@@ -156,7 +156,7 @@ export const executiveBoard: ExecutiveMember[] = [
     name: 'Hiên Dũng',
     position: 'Đội trưởng',
     cohort: 'Lớp 25SCD - Khoa Sử - Địa - Chính trị - ĐHSP - ĐHĐN',
-    avatar: 'doitruong.jpg',
+    avatar: '/doicongtacxahoi/doitruong.jpg',
     avatarFallback: 'HD'
   },
   {
@@ -164,7 +164,7 @@ export const executiveBoard: ExecutiveMember[] = [
     name: 'Trần Nguyễn Thuý Ngân',
     position: 'Đội phó Đối Ngoại kiêm Trưởng ban Kỹ Nghệ',
     cohort: 'Lớp 25CBC2 - Khoa Ngữ văn - Truyền thông - ĐHSP - ĐHĐN',
-    avatar: 'kynghe.jpg',
+    avatar: '/doicongtacxahoi/kynghe.jpg',
     avatarFallback: 'TNTN'
   },
   {
@@ -172,7 +172,7 @@ export const executiveBoard: ExecutiveMember[] = [
     name: 'Huỳnh Ngọc Hòa',
     position: 'Đội phó Đối Nội kiêm Trưởng ban Sự kiện',
     cohort: 'Lớp 25CVHH - Khoa Ngữ văn - Truyền thông - ĐHSP - ĐHĐN',
-    avatar: 'sukien.jpg',
+    avatar: '/doicongtacxahoi/sukien.jpg',
     avatarFallback: 'HNH'
   },
   // Hàng dưới: 4 người (4 trưởng ban)
@@ -181,7 +181,7 @@ export const executiveBoard: ExecutiveMember[] = [
     name: 'Huỳnh Thị Kim Hằng',
     position: 'Trưởng ban Tình nguyện',
     cohort: 'Lớp 25CHD - Khoa Lý - Hóa - ĐHSP - ĐHĐN',
-    avatar: 'tinhnguyen.jpg',
+    avatar: '/doicongtacxahoi/tinhnguyen.jpg',
     avatarFallback: 'HTKH'
   },
   {
@@ -189,7 +189,7 @@ export const executiveBoard: ExecutiveMember[] = [
     name: 'Trần Việt Trinh',
     position: 'Trưởng ban Truyền Thông',
     cohort: 'Lớp 25SLS - Khoa Sử - Địa - Chính trị - ĐHSP - ĐHĐN',
-    avatar: 'truyenthong.jpg',
+    avatar: '/doicongtacxahoi/truyenthong.jpg',
     avatarFallback: 'TVT'
   },
   {
@@ -197,7 +197,7 @@ export const executiveBoard: ExecutiveMember[] = [
     name: 'Huỳnh Thị Thanh Trúc',
     position: 'Trưởng ban Hậu Cần',
     cohort: 'Lớp 25STH1 - Khoa Giáo dục Tiểu học - Mầm non - ĐHSP - ĐHĐN',
-    avatar: 'haucan.jpg',
+    avatar: '/doicongtacxahoi/haucan.jpg',
     avatarFallback: 'HTTT'
   },
   {
@@ -205,7 +205,7 @@ export const executiveBoard: ExecutiveMember[] = [
     name: 'Lê Đinh Tiên Hoàng',
     position: 'Trưởng ban Phong trào',
     cohort: 'Lớp 25SCD - Khoa Sử - Địa - Chính trị - ĐHSP - ĐHĐN',
-    avatar: 'phongtrao.jpg',
+    avatar: '/doicongtacxahoi/phongtrao.jpg',
     avatarFallback: 'LDTH'
   },
 ];
