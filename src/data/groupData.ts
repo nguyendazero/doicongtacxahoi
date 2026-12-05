@@ -148,13 +148,64 @@ export const cohortColors: Record<string, { primary: string; light: string; dark
   rose: { primary: 'rose-600', light: 'rose-100', dark: 'rose-800' },
 };
 
-/** Dữ liệu Ban Chủ Nhiệm (PLACEHOLDER - THAY THẾ KHI CÓ DỮ LIỆU THỰC) */
+/** Dữ liệu Ban Chủ Nhiệm - Thực tế */
 export const executiveBoard: ExecutiveMember[] = [
-  { id: 'ex-1', name: 'Đang cập nhật', position: 'Chủ nhiệm', cohort: 'Khóa X', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'CN' },
-  { id: 'ex-2', name: 'Đang cập nhật', position: 'Phó chủ nhiệm', cohort: 'Khóa X', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'PCN' },
-  { id: 'ex-3', name: 'Đang cập nhật', position: 'Thư ký', cohort: 'Khóa X', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'TK' },
-  { id: 'ex-4', name: 'Đang cập nhật', position: 'Ủy viên', cohort: 'Khóa X', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'UV1' },
-  { id: 'ex-5', name: 'Đang cập nhật', position: 'Ủy viên', cohort: 'Khóa X', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'UV2' },
-  { id: 'ex-6', name: 'Đang cập nhật', position: 'Ủy viên', cohort: 'Khóa X', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'UV3' },
-  { id: 'ex-7', name: 'Đang cập nhật', position: 'Ủy viên', cohort: 'Khóa X', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'UV4' },
+  // Hàng trên: 3 người (Đội trưởng giữa, 2 đội phó 2 bên)
+  {
+    id: 'ex-1',
+    name: 'Hiên Dũng',
+    position: 'Đội trưởng',
+    cohort: 'Lớp 25SCD - Khoa Sử - Địa - Chính trị - ĐHSP - ĐHĐN',
+    avatar: '/doitruong.jpg',
+    avatarFallback: 'HD'
+  },
+  {
+    id: 'ex-2',
+    name: 'Trần Nguyễn Thuý Ngân',
+    position: 'Đội phó Đối Ngoại kiêm Trưởng ban Kỹ Nghệ',
+    cohort: 'Lớp 25CBC2 - Khoa Ngữ văn - Truyền thông - ĐHSP - ĐHĐN',
+    avatar: '/kynghe.jpg',
+    avatarFallback: 'TNTN'
+  },
+  {
+    id: 'ex-3',
+    name: 'Huỳnh Ngọc Hòa',
+    position: 'Đội phó Đối Nội kiêm Trưởng ban Sự kiện',
+    cohort: 'Lớp 25CVHH - Khoa Ngữ văn - Truyền thông - ĐHSP - ĐHĐN',
+    avatar: '/sukien.jpg',
+    avatarFallback: 'HNH'
+  },
+  // Hàng dưới: 4 người (4 trưởng ban)
+  {
+    id: 'ex-4',
+    name: 'Huỳnh Thị Kim Hằng',
+    position: 'Trưởng ban Tình nguyện',
+    cohort: 'Lớp 25CHD - Khoa Lý - Hóa - ĐHSP - ĐHĐN',
+    avatar: '/tinhnguyen.jpg',
+    avatarFallback: 'HTKH'
+  },
+  {
+    id: 'ex-5',
+    name: 'Trần Việt Trinh',
+    position: 'Trưởng ban Truyền Thông',
+    cohort: 'Lớp 25SLS - Khoa Sử - Địa - Chính trị - ĐHSP - ĐHĐN',
+    avatar: '/truyenthong.jpg',
+    avatarFallback: 'TVT'
+  },
+  {
+    id: 'ex-6',
+    name: 'Huỳnh Thị Thanh Trúc',
+    position: 'Trưởng ban Hậu Cần',
+    cohort: 'Lớp 25STH1 - Khoa Giáo dục Tiểu học - Mầm non - ĐHSP - ĐHĐN',
+    avatar: '/haucan.jpg',
+    avatarFallback: 'HTTT'
+  },
+  {
+    id: 'ex-7',
+    name: 'Lê Đinh Tiên Hoàng',
+    position: 'Trưởng ban Phong trào',
+    cohort: 'Lớp 25SCD - Khoa Sử - Địa - Chính trị - ĐHSP - ĐHĐN',
+    avatar: '/phongtrao.jpg',
+    avatarFallback: 'LDTH'
+  },
 ];
