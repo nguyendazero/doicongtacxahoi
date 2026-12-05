@@ -40,10 +40,10 @@ export const groupInfo: GroupInfo = {
   cùng xây dựng nên một tập thể đoàn kết, nhân ái, trách nhiệm.
 
   Trang web này là lời tri ân, ghi nhớ những khoảnh khắc đẹp, những người bạn đồng hành
-  qua 5 khóa đã và đang gắn bó với đội. Mời bạn cùng duyệt qua hành trình 25 năm đầy cảm xúc!`,
-  foundedYear: 2000,
+  qua 25 khóa đã và đang gắn bó với đội. Mời bạn cùng duyệt qua hành trình 25 năm đầy cảm xúc!`,
+  foundedYear: 2002,
   anniversaryYear: 25,
-  mainImage: '/images/placeholder-group.svg',
+  mainImage: '/background.jpg',
   mainImageAlt: 'Đội Công tác Xã hội - 25 năm tuổi',
 };
 

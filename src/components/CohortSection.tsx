@@ -76,7 +76,7 @@ export default function CohortSection({ cohort }: CohortSectionProps) {
         {/* Member count */}
         <div className="mt-10 text-center">
           <p className="text-gray-500 dark:text-gray-400">
-            Tổng cộng <span className="font-semibold text-gray-900 dark:text-white">{cohort.members.length}</span> thành viên
+            1 vài thành viên của khóa
           </p>
         </div>
       </div>

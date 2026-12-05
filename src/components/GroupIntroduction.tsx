@@ -43,11 +43,10 @@ export default function GroupIntroduction() {
         </div>
 
         {/* Key stats */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-12 pt-8 border-t border-gray-200 dark:border-gray-800">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-12 pt-8 border-t border-gray-200 dark:border-gray-800">
           <StatCard number="25" label="Năm hoạt động" icon="calendar" color="amber" />
-          <StatCard number="5" label="Khóa đã qua" icon="users" color="emerald" />
-          <StatCard number="50+" label="Thành viên" icon="user-group" color="blue" />
-          <StatCard number="100+" label="Hoạt động" icon="heart" color="rose" />
+          <StatCard number="25" label="Khóa đã qua" icon="users" color="emerald" />
+          <StatCard number="800+" label="Thành viên" icon="user-group" color="blue" />
         </div>
       </div>
     </section>
