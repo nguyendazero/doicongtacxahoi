@@ -16,21 +16,14 @@ export default function GroupIntroduction() {
           <div className="w-24 h-1 bg-gradient-to-r from-amber-400 to-emerald-400 mx-auto rounded-full" aria-hidden="true" />
         </div>
 
-        {/* Main image placeholder */}
-        <div className="relative aspect-[4/3] rounded-2xl overflow-hidden mb-12 bg-gradient-to-br from-amber-100 via-white to-emerald-100 dark:from-amber-900/20 dark:via-gray-800 dark:to-emerald-900/20 border border-gray-200 dark:border-gray-700">
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="text-center p-8">
-              <svg className="w-20 h-20 mx-auto text-amber-300 dark:text-amber-700 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-              </svg>
-              <p className="text-gray-500 dark:text-gray-400 text-lg">Ảnh đại diện nhóm</p>
-              <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">(Thay bằng ảnh thực khi có)</p>
-            </div>
-          </div>
-          {/* Placeholder badge */}
-          <div className="absolute bottom-4 right-4 px-3 py-1 text-xs text-white bg-black/50 rounded-full backdrop-blur-sm">
-            Placeholder
-          </div>
+        {/* Main image */}
+        <div className="relative aspect-[4/3] rounded-2xl overflow-hidden mb-12 border border-gray-200 dark:border-gray-700">
+          <img
+            src={groupInfo.mainImage}
+            alt={groupInfo.mainImageAlt}
+            className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+            loading="lazy"
+          />
         </div>
 
         {/* Description content */}
