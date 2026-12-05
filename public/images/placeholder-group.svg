@@ -1,0 +1,30 @@
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#fef3c7;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#ffffff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#d1fae5;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#f59e0b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#10b981;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgGrad)"/>
+  <circle cx="400" cy="300" r="120" fill="url(#accentGrad)" opacity="0.15"/>
+  <circle cx="400" cy="300" r="80" fill="none" stroke="url(#accentGrad)" stroke-width="3" opacity="0.5"/>
+  <circle cx="400" cy="300" r="40" fill="url(#accentGrad)" opacity="0.3"/>
+  <!-- People icons -->
+  <g fill="none" stroke="url(#accentGrad)" stroke-width="2" opacity="0.6">
+    <circle cx="280" cy="220" r="25"/>
+    <path d="M280 245 Q280 300 330 300"/>
+    <circle cx="400" cy="200" r="30"/>
+    <path d="M400 230 Q400 300 400 300"/>
+    <circle cx="520" cy="220" r="25"/>
+    <path d="M520 245 Q520 300 470 300"/>
+  </g>
+  <!-- Text -->
+  <text x="400" y="420" font-family="system-ui, sans-serif" font-size="28" font-weight="600" fill="#92400e" text-anchor="middle">Đội Công tác Xã hội</text>
+  <text x="400" y="460" font-family="system-ui, sans-serif" font-size="20" fill="#065f46" text-anchor="middle">25 năm Hành trình Yêu thương</text>
+  <text x="400" y="500" font-family="system-ui, sans-serif" font-size="14" fill="#78716c" text-anchor="middle">Placeholder - Thay bằng ảnh thực khi có</text>
+</svg>

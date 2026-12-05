@@ -1,0 +1,140 @@
+/**
+ * Dữ liệu nhóm Đội Công tác Xã hội - Sinh nhật 25 năm
+ * THAY THẾ BẰNG NỘI DUNG THỰC KHI CÓ
+ */
+
+export interface Member {
+  id: string;
+  name: string;
+  role?: string;           // Chức vụ / vai trò trong khóa
+  bio?: string;            // Ghi chú ngắn / câu slogan
+  avatar: string;          // Đường dẫn ảnh (placeholder hoặc thực)
+  avatarFallback?: string; // Placeholder text nếu ảnh lỗi
+}
+
+export interface Cohort {
+  id: string;
+  name: string;            // Tên khóa (VD: "Khóa 1 - Năm 2000")
+  year: string;            // Năm khóa
+  description: string;     // Mô tả ngắn về khóa
+  color: string;           // Màu theme cho khóa (Tailwind color class)
+  members: Member[];
+}
+
+export interface GroupInfo {
+  name: string;
+  tagline: string;
+  description: string;
+  foundedYear: number;
+  anniversaryYear: number;
+  mainImage: string;
+  mainImageAlt: string;
+}
+
+/** Thông tin chung nhóm */
+export const groupInfo: GroupInfo = {
+  name: 'Đội Công tác Xã hội',
+  tagline: '25 năm Hành trình Yêu thương - Chia sẻ - Kết nối',
+  description: `Hai mươi lăm năm qua, Đội Công tác Xã hội đã không ngừng nỗ lực, cống hiến vì cộng đồng.
+  Từ những bước chân đầu tiên đến hôm nay, mỗi thành viên đều là một mảnh ghép quý giá,
+  cùng xây dựng nên một tập thể đoàn kết, nhân ái, trách nhiệm.
+
+  Trang web này là lời tri ân, ghi nhớ những khoảnh khắc đẹp, những người bạn đồng hành
+  qua 5 khóa đã và đang gắn bó với đội. Mời bạn cùng duyệt qua hành trình 25 năm đầy cảm xúc!`,
+  foundedYear: 2000,
+  anniversaryYear: 25,
+  mainImage: '/images/placeholder-group.svg',
+  mainImageAlt: 'Đội Công tác Xã hội - 25 năm tuổi',
+};
+
+/** Dữ liệu 5 khóa (MOCK DATA - THAY THẾ KHI CÓ DỮ LIỆU THỰC) */
+export const cohorts: Cohort[] = [
+  {
+    id: 'khoa-1',
+    name: 'Khóa 1 - Khởi đầu',
+    year: '2000 - 2004',
+    description: 'Những người đặt nền móng, bắt đầu hành trình với lòng nhiệt huyết và ý chí sắt.',
+    color: 'amber',
+    members: [
+      { id: 'k1-m1', name: 'Nguyễn Văn An', role: 'Đội trưởng khóa 1', bio: 'Người gieo mầm yêu thương đầu tiên', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'NVA' },
+      { id: 'k1-m2', name: 'Trần Thị Bình', role: 'Phó đội trưởng', bio: 'Luôn đi đầu trong mọi công tác', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'TTB' },
+      { id: 'k1-m3', name: 'Lê Văn Cường', role: 'Bí thư chi đoàn', bio: 'Cầu nối giữa các thế hệ', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'LVC' },
+      { id: 'k1-m4', name: 'Phạm Thị Dung', role: 'Tổ trưởng tổ truyền thông', bio: 'Kể câu chuyện đội qua hình ảnh', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'PTD' },
+      { id: 'k1-m5', name: 'Hoàng Văn Em', role: 'Thành viên tích cực', bio: 'Sẵn sàng hỗ trợ mọi lúc mọi nơi', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'HVE' },
+      { id: 'k1-m6', name: 'Vũ Thị Phượng', role: 'Thành viên', bio: 'Nụ cười iluminates mọi hoạt động', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'VTP' },
+    ],
+  },
+  {
+    id: 'khoa-2',
+    name: 'Khóa 2 - Vươn xa',
+    year: '2004 - 2008',
+    description: 'Kế thừa và phát triển, mở rộng phạm vi hoạt động đến nhiều nơi hơn.',
+    color: 'emerald',
+    members: [
+      { id: 'k2-m1', name: 'Đặng Văn Giang', role: 'Đội trưởng khóa 2', bio: 'Dẫn dắt đội vươn tới tầm nhìn mới', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'DVG' },
+      { id: 'k2-m2', name: 'Bùi Thị Hạnh', role: 'Phó đội trưởng', bio: 'Tâm huyết với công tác xã hội', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'BTH' },
+      { id: 'k2-m3', name: 'Ngô Văn Khánh', role: 'Tổ trưởng tổ đối ngoại', bio: 'Xây dựng cầu nối hợp tác', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'NVK' },
+      { id: 'k2-m4', name: 'Dương Thị Lan', role: 'Tổ trưởng tổ chương trình', bio: 'Sáng tạo những chương trình ý nghĩa', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'DTL' },
+      { id: 'k2-m5', name: 'Phan Văn Minh', role: 'Thành viên', bio: 'Thầm lặng cống hiến', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'PVM' },
+      { id: 'k2-m6', name: 'Lý Thị Nga', role: 'Thành viên', bio: 'Năng lượng tích cực lan tỏa', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'LTN' },
+      { id: 'k2-m7', name: 'Trịnh Văn Quý', role: 'Thành viên', bio: 'Luôn sẵn sàng cho nhiệm vụ khó', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'TVQ' },
+    ],
+  },
+  {
+    id: 'khoa-3',
+    name: 'Khóa 3 - Đổi mới',
+    year: '2008 - 2012',
+    description: 'Đổi mới tư duy, áp dụng công nghệ, lan tỏa giá trị nhân văn rộng hơn.',
+    color: 'blue',
+    members: [
+      { id: 'k3-m1', name: 'Võ Văn Sang', role: 'Đội trưởng khóa 3', bio: 'Đổi mới để phát triển bền vững', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'VVS' },
+      { id: 'k3-m2', name: 'Đinh Thị Thu', role: 'Phó đội trưởng', bio: 'Cảm hứng cho thế hệ trẻ', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'DTT' },
+      { id: 'k3-m3', name: 'Huỳnh Văn Út', role: 'Tổ trưởng tổ kỹ thuật', bio: 'Công nghệ phục vụ nhân văn', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'HVU' },
+      { id: 'k3-m4', name: 'Trần Thị Vinh', role: 'Tổ trưởng tổ tài chính', bio: 'Minh bạch, hiệu quả từng đồng', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'TTV' },
+      { id: 'k3-m5', name: 'Ngô Văn Xuyên', role: 'Thành viên', bio: 'Hành trình bắt đầu từ bước nhỏ', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'NVX' },
+      { id: 'k3-m6', name: 'Lê Thị Yến', role: 'Thành viên', bio: 'Yêu thương không có giới hạn', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'LTY' },
+    ],
+  },
+  {
+    id: 'khoa-4',
+    name: 'Khóa 4 - Mở rộng',
+    year: '2012 - 2016',
+    description: 'Mở rộng mạng lưới, kết nối nhiều cộng đồng, lan tỏa thiện nguyện xa hơn.',
+    color: 'violet',
+    members: [
+      { id: 'k4-m1', name: 'Phạm Văn Anh', role: 'Đội trưởng khóa 4', bio: 'Kết nối - Lan tỏa - Bền vững', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'PVA' },
+      { id: 'k4-m2', name: 'Trương Thị Bình', role: 'Phó đội trưởng', bio: 'Mỗi hành động là một mầm mống', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'TTB' },
+      { id: 'k4-m3', name: 'Đỗ Văn Cường', role: 'Tổ trưởng tổ truyền thông', bio: 'Truyền cảm hứng qua mọi kênh', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'DVC' },
+      { id: 'k4-m4', name: 'Vũ Thị Dung', role: 'Tổ trưởng tổ hoạt động', bio: 'Tổ chức sự kiện đậm chất nhân văn', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'VTD' },
+      { id: 'k4-m5', name: 'Hoàng Văn Giang', role: 'Thành viên', bio: 'Đồng hành cùng cộng đồng', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'HVG' },
+      { id: 'k4-m6', name: 'Ngô Thị Hương', role: 'Thành viên', bio: 'Tấm lòng lớn trong người nhỏ', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'NTH' },
+      { id: 'k4-m7', name: 'Lý Văn Khang', role: 'Thành viên', bio: 'Kiên trì với niềm tin', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'LVK' },
+      { id: 'k4-m8', name: 'Trần Thị Linh', role: 'Thành viên', bio: 'Lan tỏa niềm vui', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'TTL' },
+    ],
+  },
+  {
+    id: 'khoa-5',
+    name: 'Khóa 5 - Thương nối',
+    year: '2016 - 2020',
+    description: 'Thế hệ trẻ tiếp nối, mang hơi thở mới, công nghệ mới, trái tim vẫn nóng như ngày nào.',
+    color: 'rose',
+    members: [
+      { id: 'k5-m1', name: 'Nguyễn Văn Minh', role: 'Đội trưởng khóa 5', bio: 'Tiếp nối ngọn lửa truyền thống', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'NVM' },
+      { id: 'k5-m2', name: 'Trần Thị Nga', role: 'Phó đội trưởng', bio: 'Sáng tạo - Kết nối - Chia sẻ', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'TTN' },
+      { id: 'k5-m3', name: 'Lê Văn Oanh', role: 'Tổ trưởng tổ đối ngoại', bio: 'Mở rộng vòng tay yêu thương', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'LVO' },
+      { id: 'k5-m4', name: 'Phạm Thị Quỳnh', role: 'Tổ trưởng tổ chương trình', bio: 'Chương trình chạm đến trái tim', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'PTQ' },
+      { id: 'k5-m5', name: 'Vũ Văn Sơn', role: 'Thành viên', bio: 'Thanh niên sẵn sàng cống hiến', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'VVS' },
+      { id: 'k5-m6', name: 'Đặng Thị Thảo', role: 'Thành viên', bio: 'Nụ cười là liều thuốc tốt nhất', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'DTT' },
+      { id: 'k5-m7', name: 'Bùi Văn Út', role: 'Thành viên', bio: 'Hành trình vẫn tiếp tục...', avatar: '/images/placeholder-avatar.svg', avatarFallback: 'BVU' },
+    ],
+  },
+];
+
+/** Màu Tailwind cho từng khóa (dùng cho UI accent) */
+export const cohortColors: Record<string, { primary: string; light: string; dark: string }> = {
+  amber: { primary: 'amber-600', light: 'amber-100', dark: 'amber-800' },
+  emerald: { primary: 'emerald-600', light: 'emerald-100', dark: 'emerald-800' },
+  blue: { primary: 'blue-600', light: 'blue-100', dark: 'blue-800' },
+  violet: { primary: 'violet-600', light: 'violet-100', dark: 'violet-800' },
+  rose: { primary: 'rose-600', light: 'rose-100', dark: 'rose-800' },
+};
