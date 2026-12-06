@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
 import GroupIntroduction from './components/GroupIntroduction';
+import VolunteerSection from './components/VolunteerSection';
 import CohortSection from './components/CohortSection';
 import Footer from './components/Footer';
 import ExecutiveBoardPage from './pages/ExecutiveBoardPage';
@@ -19,6 +20,7 @@ function App() {
               <>
                 <Header />
                 <GroupIntroduction />
+                <VolunteerSection />
                 {cohorts.map((cohort) => (
                   <CohortSection key={cohort.id} cohort={cohort} />
                 ))}
