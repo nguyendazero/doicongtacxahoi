@@ -45,7 +45,10 @@ export default function ImageCarousel({
     images[0],
   ];
 
-  const translateX = -(currentIndex + 1) * 100;
+  // Track which slide we're actually showing (for seamless infinite loop)
+  const [displayIndex, setDisplayIndex] = useState(1); // Start at first real image (index 1 in carouselImages)
+
+  const translateX = -displayIndex * 100;
 
   // Auto-play interval
   const startAutoPlay = useCallback(() => {
@@ -68,34 +71,69 @@ export default function ImageCarousel({
     if (isAnimating) return;
     setDirection('next');
     setIsAnimating(true);
-    setCurrentIndex((prev) => (prev + 1) % images.length);
-  }, [isAnimating, images.length]);
+    const nextIndex = (currentIndex + 1) % images.length;
+    setCurrentIndex(nextIndex);
+    // displayIndex: real images are at 1, 2, 3... so next is currentIndex + 2
+    // But if we're at last real image (currentIndex === images.length - 1), next is cloned first at index 1
+    setDisplayIndex((prev) => (prev === images.length ? 1 : prev + 1));
+  }, [isAnimating, images.length, currentIndex]);
 
   const goToPrev = useCallback(() => {
     if (isAnimating) return;
     setDirection('prev');
     setIsAnimating(true);
-    setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
-  }, [isAnimating, images.length]);
+    const prevIndex = (currentIndex - 1 + images.length) % images.length;
+    setCurrentIndex(prevIndex);
+    // displayIndex: if at first real image (displayIndex === 1), go to cloned last at index images.length
+    setDisplayIndex((prev) => (prev === 1 ? images.length : prev - 1));
+  }, [isAnimating, images.length, currentIndex]);
 
   const goToSlide = useCallback((index: number) => {
     if (isAnimating || index === currentIndex) return;
     setDirection(index > currentIndex ? 'next' : 'prev');
     setIsAnimating(true);
     setCurrentIndex(index);
+    // Real images in carouselImages are at indices 1, 2, 3... (index + 1)
+    setDisplayIndex(index + 1);
   }, [isAnimating, currentIndex]);
 
-  // Handle animation end
+  // Handle animation end - seamless infinite loop jump
   const handleTransitionEnd = useCallback(() => {
     setIsAnimating(false);
-    // Handle infinite loop - jump to actual first/last without animation
-    if (currentIndex === images.length - 1 && direction === 'next') {
-      // We're at the cloned last image, jump to real first
-      // This is handled by the translateX calculation
-    } else if (currentIndex === 0 && direction === 'prev') {
-      // We're at the cloned first image, jump to real last
+    // After transitioning to cloned first (displayIndex === 1, but we came from last), jump to real first
+    if (direction === 'next' && displayIndex === 1 && currentIndex === 0) {
+      // We're at cloned first, instantly jump to real first (index 1) without animation
+      // Use a timeout to allow the transition to complete visually
+      requestAnimationFrame(() => {
+        // Temporarily disable transition
+        const track = document.querySelector('[aria-live="polite"]') as HTMLElement;
+        if (track) {
+          track.style.transition = 'none';
+          // Force reflow
+          track.offsetHeight;
+          setDisplayIndex(1);
+          // Re-enable transition
+          requestAnimationFrame(() => {
+            track.style.transition = '';
+          });
+        }
+      });
     }
-  }, [currentIndex, direction, images.length]);
+    // After transitioning to cloned last (displayIndex === images.length), jump to real last
+    else if (direction === 'prev' && displayIndex === images.length && currentIndex === images.length - 1) {
+      requestAnimationFrame(() => {
+        const track = document.querySelector('[aria-live="polite"]') as HTMLElement;
+        if (track) {
+          track.style.transition = 'none';
+          track.offsetHeight;
+          setDisplayIndex(images.length);
+          requestAnimationFrame(() => {
+            track.style.transition = '';
+          });
+        }
+      });
+    }
+  }, [currentIndex, direction, displayIndex, images.length]);
 
   // Start/stop auto-play on mount/unmount and hover
   useEffect(() => {
@@ -172,7 +210,7 @@ export default function ImageCarousel({
                 src={img}
                 alt={`${alt} ${idx === 0 ? '(last)' : idx === carouselImages.length - 1 ? '(first)' : `slide ${idx}`}`}
                 className="w-full h-full object-cover"
-                loading={idx === currentIndex + 1 ? 'eager' : 'lazy'}
+                loading="eager"
                 decoding="async"
               />
             </div>
