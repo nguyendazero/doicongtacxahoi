@@ -15,6 +15,7 @@ interface ImageCarouselProps {
  * ImageCarousel - A horizontal sliding image carousel with auto-play
  * Features:
  * - Smooth horizontal slide transitions
+ * - Seamless infinite loop (cloned first/last slides)
  * - Auto-play with configurable interval
  * - Navigation dots and arrows
  * - Pause on hover
@@ -31,24 +32,84 @@ export default function ImageCarousel({
   pauseOnHover = true,
   aspectRatio = '4/3',
 }: ImageCarouselProps) {
+  const slideCount = images.length;
+
+  // Clone last + first so we can animate past the edges for a seamless loop.
+  // Track layout: [clone of last, ...real images, clone of first]
+  const trackImages = [images[slideCount - 1], ...images, images[0]];
+  const trackLength = trackImages.length;
+
+  // Display position on the track: 1..slideCount are the real slides,
+  // 0 is the clone of the last slide, trackLength - 1 is the clone of the first.
+  const [displayIndex, setDisplayIndex] = useState(1);
+  // Index of the real slide currently shown (used for dots and counter).
   const [currentIndex, setCurrentIndex] = useState(0);
+  // Disable the CSS transition while we silently jump between clones and real slides.
+  const [withTransition, setWithTransition] = useState(true);
+  // UI state only (disables the arrow buttons); the actual guard is a ref so
+  // the auto-play interval never reads a stale value.
   const [isAnimating, setIsAnimating] = useState(false);
-  const [direction, setDirection] = useState<'next' | 'prev'>('next');
+
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const isHoveredRef = useRef(false);
+  const isAnimatingRef = useRef(false);
   const touchStartXRef = useRef<number | null>(null);
 
-  // Clone first and last images for infinite loop effect
-  const carouselImages = [
-    images[images.length - 1],
-    ...images,
-    images[0],
-  ];
+  // translateX(%) is relative to the track's own width (trackLength times the
+  // container width), not to the container. Each slide is 1/trackLength of the
+  // track, so moving one slide means 100/trackLength percent.
+  const translateX = -(displayIndex * 100) / trackLength;
 
-  // Track which slide we're actually showing (for seamless infinite loop)
-  const [displayIndex, setDisplayIndex] = useState(1); // Start at first real image (index 1 in carouselImages)
+  const goToNext = useCallback(() => {
+    if (isAnimatingRef.current) return;
+    isAnimatingRef.current = true;
+    setIsAnimating(true);
+    setWithTransition(true);
+    setDisplayIndex((prev) => prev + 1);
+    setCurrentIndex((prev) => (prev + 1) % slideCount);
+  }, [slideCount]);
 
-  const translateX = -displayIndex * 100;
+  const goToPrev = useCallback(() => {
+    if (isAnimatingRef.current) return;
+    isAnimatingRef.current = true;
+    setIsAnimating(true);
+    setWithTransition(true);
+    setDisplayIndex((prev) => prev - 1);
+    setCurrentIndex((prev) => (prev - 1 + slideCount) % slideCount);
+  }, [slideCount]);
+
+  const goToSlide = useCallback(
+    (index: number) => {
+      if (isAnimatingRef.current || index === currentIndex) return;
+      isAnimatingRef.current = true;
+      setIsAnimating(true);
+      setWithTransition(true);
+      setDisplayIndex(index + 1);
+      setCurrentIndex(index);
+    },
+    [currentIndex]
+  );
+
+  // Re-enable the transition one frame after a silent clone jump.
+  useEffect(() => {
+    if (withTransition) return;
+    const id = requestAnimationFrame(() => setWithTransition(true));
+    return () => cancelAnimationFrame(id);
+  }, [withTransition]);
+
+  // When the slide animation ends on a cloned slide, jump to the matching real
+  // slide without animating. The user never notices, and the loop is seamless.
+  const handleTransitionEnd = useCallback(() => {
+    isAnimatingRef.current = false;
+    setIsAnimating(false);
+    if (displayIndex === 0) {
+      setWithTransition(false);
+      setDisplayIndex(slideCount);
+    } else if (displayIndex === trackLength - 1) {
+      setWithTransition(false);
+      setDisplayIndex(1);
+    }
+  }, [displayIndex, slideCount, trackLength]);
 
   // Auto-play interval
   const startAutoPlay = useCallback(() => {
@@ -58,7 +119,7 @@ export default function ImageCarousel({
         goToNext();
       }
     }, interval);
-  }, [interval]);
+  }, [interval, goToNext]);
 
   const stopAutoPlay = useCallback(() => {
     if (intervalRef.current) {
@@ -67,75 +128,7 @@ export default function ImageCarousel({
     }
   }, []);
 
-  const goToNext = useCallback(() => {
-    if (isAnimating) return;
-    setDirection('next');
-    setIsAnimating(true);
-    const nextIndex = (currentIndex + 1) % images.length;
-    setCurrentIndex(nextIndex);
-    // displayIndex: real images are at 1, 2, 3... so next is currentIndex + 2
-    // But if we're at last real image (currentIndex === images.length - 1), next is cloned first at index 1
-    setDisplayIndex((prev) => (prev === images.length ? 1 : prev + 1));
-  }, [isAnimating, images.length, currentIndex]);
-
-  const goToPrev = useCallback(() => {
-    if (isAnimating) return;
-    setDirection('prev');
-    setIsAnimating(true);
-    const prevIndex = (currentIndex - 1 + images.length) % images.length;
-    setCurrentIndex(prevIndex);
-    // displayIndex: if at first real image (displayIndex === 1), go to cloned last at index images.length
-    setDisplayIndex((prev) => (prev === 1 ? images.length : prev - 1));
-  }, [isAnimating, images.length, currentIndex]);
-
-  const goToSlide = useCallback((index: number) => {
-    if (isAnimating || index === currentIndex) return;
-    setDirection(index > currentIndex ? 'next' : 'prev');
-    setIsAnimating(true);
-    setCurrentIndex(index);
-    // Real images in carouselImages are at indices 1, 2, 3... (index + 1)
-    setDisplayIndex(index + 1);
-  }, [isAnimating, currentIndex]);
-
-  // Handle animation end - seamless infinite loop jump
-  const handleTransitionEnd = useCallback(() => {
-    setIsAnimating(false);
-    // After transitioning to cloned first (displayIndex === 1, but we came from last), jump to real first
-    if (direction === 'next' && displayIndex === 1 && currentIndex === 0) {
-      // We're at cloned first, instantly jump to real first (index 1) without animation
-      // Use a timeout to allow the transition to complete visually
-      requestAnimationFrame(() => {
-        // Temporarily disable transition
-        const track = document.querySelector('[aria-live="polite"]') as HTMLElement;
-        if (track) {
-          track.style.transition = 'none';
-          // Force reflow
-          track.offsetHeight;
-          setDisplayIndex(1);
-          // Re-enable transition
-          requestAnimationFrame(() => {
-            track.style.transition = '';
-          });
-        }
-      });
-    }
-    // After transitioning to cloned last (displayIndex === images.length), jump to real last
-    else if (direction === 'prev' && displayIndex === images.length && currentIndex === images.length - 1) {
-      requestAnimationFrame(() => {
-        const track = document.querySelector('[aria-live="polite"]') as HTMLElement;
-        if (track) {
-          track.style.transition = 'none';
-          track.offsetHeight;
-          setDisplayIndex(images.length);
-          requestAnimationFrame(() => {
-            track.style.transition = '';
-          });
-        }
-      });
-    }
-  }, [currentIndex, direction, displayIndex, images.length]);
-
-  // Start/stop auto-play on mount/unmount and hover
+  // Start/stop auto-play on mount/unmount
   useEffect(() => {
     startAutoPlay();
     return () => stopAutoPlay();
@@ -176,6 +169,8 @@ export default function ImageCarousel({
     touchStartXRef.current = null;
   };
 
+  if (slideCount === 0) return null;
+
   return (
     <div
       className={`relative h-full overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-700 ${className}`}
@@ -189,26 +184,34 @@ export default function ImageCarousel({
     >
       {/* Carousel track */}
       <div
-        className="flex h-full transition-transform duration-700 ease-out"
+        className={`flex h-full ${
+          withTransition ? 'transition-transform duration-700 ease-out' : ''
+        }`}
         style={{
           transform: `translateX(${translateX}%)`,
-          width: `${carouselImages.length * 100}%`,
+          width: `${trackLength * 100}%`,
         }}
         onTransitionEnd={handleTransitionEnd}
         aria-live="polite"
         aria-atomic="true"
       >
-        {carouselImages.map((img, idx) => (
+        {trackImages.map((img, idx) => (
           <div
             key={idx}
             className="flex-shrink-0"
-            style={{ width: `${100 / carouselImages.length}%` }}
-            aria-hidden={idx !== currentIndex + 1}
+            style={{ width: `${100 / trackLength}%` }}
+            aria-hidden={idx !== displayIndex}
           >
             <div className="relative" style={{ aspectRatio }}>
               <img
                 src={img}
-                alt={`${alt} ${idx === 0 ? '(last)' : idx === carouselImages.length - 1 ? '(first)' : `slide ${idx}`}`}
+                alt={`${alt} ${
+                  idx === 0
+                    ? '(last)'
+                    : idx === trackLength - 1
+                      ? '(first)'
+                      : `slide ${idx}`
+                }`}
                 className="w-full h-full object-cover"
                 loading="eager"
                 decoding="async"
@@ -219,7 +222,7 @@ export default function ImageCarousel({
       </div>
 
       {/* Navigation arrows */}
-      {showArrows && images.length > 1 && (
+      {showArrows && slideCount > 1 && (
         <>
           <button
             type="button"
@@ -249,7 +252,7 @@ export default function ImageCarousel({
       )}
 
       {/* Navigation dots */}
-      {showDots && images.length > 1 && (
+      {showDots && slideCount > 1 && (
         <div
           className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2"
           role="tablist"
@@ -274,9 +277,9 @@ export default function ImageCarousel({
       )}
 
       {/* Slide counter */}
-      {images.length > 1 && (
+      {slideCount > 1 && (
         <div className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-10 px-3 py-1.5 bg-black/60 dark:bg-black/70 backdrop-blur-sm text-white text-xs font-medium rounded-full">
-          {currentIndex + 1} / {images.length}
+          {currentIndex + 1} / {slideCount}
         </div>
       )}
     </div>
