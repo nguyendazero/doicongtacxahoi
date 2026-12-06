@@ -35,7 +35,7 @@ const activities: Activity[] = [
   },
   {
     src: '/doicongtacxahoi/tn5.jpg',
-    title: 'Quốc ca, mặc niệm tưởng nhớ',
+    title: 'Quốc ca, tưởng nhớ',
     alt: 'Các thành viên xếp hàng sinh hoạt tập thể giữa núi rừng Sơn Hà',
     layout: 'lg:col-span-4',
   },
