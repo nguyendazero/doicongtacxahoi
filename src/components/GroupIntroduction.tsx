@@ -1,7 +1,15 @@
 import { groupInfo } from '../data/groupData';
+import ImageCarousel from './ImageCarousel';
 
 /** GroupIntroduction - Phần giới thiệu chung về nhóm */
 export default function GroupIntroduction() {
+  // Three background images for the carousel
+  const carouselImages = [
+    '/doicongtacxahoi/background.jpg',
+    '/doicongtacxahoi/background2.jpg',
+    '/doicongtacxahoi/background3.jpg',
+  ];
+
   return (
     <section id="gioi-thieu" className="py-16 sm:py-24 lg:py-32 px-4 sm:px-6 lg:px-8 bg-white dark:bg-gray-950">
       <div className="max-w-4xl mx-auto">
@@ -16,13 +24,17 @@ export default function GroupIntroduction() {
           <div className="w-24 h-1 bg-gradient-to-r from-amber-400 to-emerald-400 mx-auto rounded-full" aria-hidden="true" />
         </div>
 
-        {/* Main image */}
+        {/* Image Carousel - Horizontal sliding effect */}
         <div className="relative aspect-[4/3] rounded-2xl overflow-hidden mb-12 border border-gray-200 dark:border-gray-700">
-          <img
-            src={groupInfo.mainImage}
+          <ImageCarousel
+            images={carouselImages}
             alt={groupInfo.mainImageAlt}
-            className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-            loading="lazy"
+            interval={6000}
+            showDots={true}
+            showArrows={true}
+            pauseOnHover={true}
+            aspectRatio="4/3"
+            className="w-full h-full"
           />
         </div>
 
