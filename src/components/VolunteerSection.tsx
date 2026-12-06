@@ -3,7 +3,6 @@ import { useState, useEffect, useCallback } from 'react';
 interface Activity {
   src: string;
   title: string;
-  subtitle: string;
   alt: string;
   layout: string;
 }
@@ -13,35 +12,30 @@ const activities: Activity[] = [
   {
     src: '/doicongtacxahoi/tn1.jpg',
     title: 'Mùa hè xanh 2026',
-    subtitle: 'Sơn Hà gọi tên',
-    alt: 'Đội Công tác Xã hội chụp ảnh lưu niệm tại chương trình tình nguyện Mùa hè xanh 2026 - Sơn Hà gọi tên',
+    alt: 'Đội Công tác Xã hội chụp ảnh lưu niệm tại chương trình tình nguyện Mùa hè xanh 2026',
     layout: 'sm:col-span-2 lg:col-span-7 lg:row-span-2',
   },
   {
     src: '/doicongtacxahoi/tn2.jpg',
-    title: 'Viếng Nghĩa trang liệt sĩ',
-    subtitle: 'Xã Sơn Hà',
-    alt: 'Các thành viên dâng hương tại Nghĩa trang liệt sĩ xã Sơn Hà',
+    title: 'Viếng nghĩa trang liệt sĩ',
+    alt: 'Các thành viên dâng hương tại Nghĩa trang liệt sĩ',
     layout: 'lg:col-span-5',
   },
   {
     src: '/doicongtacxahoi/tn3.jpg',
     title: 'Hành hương về nguồn',
-    subtitle: 'Nhớ ơn các thế hệ đi trước',
     alt: 'Các thành viên chụp ảnh lưu niệm trong chương trình Hành hương về nguồn 2026',
     layout: 'lg:col-span-5',
   },
   {
     src: '/doicongtacxahoi/tn4.jpg',
-    title: 'Giao lưu cùng Đại học Đà Nẵng',
-    subtitle: 'Kết nối - Lan tỏa',
+    title: 'Chuẩn bị khởi hành',
     alt: 'Các thành viên chụp ảnh tập thể trước biểu tượng Đại học Đà Nẵng về đêm',
     layout: 'lg:col-span-4',
   },
   {
     src: '/doicongtacxahoi/tn5.jpg',
-    title: 'Sinh hoạt tập thể',
-    subtitle: 'Giữa núi rừng Sơn Hà',
+    title: 'Quốc ca, mặc niệm tưởng nhớ',
     alt: 'Các thành viên xếp hàng sinh hoạt tập thể giữa núi rừng Sơn Hà',
     layout: 'lg:col-span-4',
   },
@@ -135,7 +129,7 @@ export default function VolunteerSection() {
               type="button"
               onClick={() => setActiveIndex(index)}
               className={`group relative min-h-[240px] sm:min-h-[260px] lg:min-h-0 ${item.layout} rounded-3xl overflow-hidden text-left shadow-sm hover:shadow-2xl transition-all duration-500 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500/60`}
-              aria-label={`Xem ảnh: ${item.title} - ${item.subtitle}`}
+              aria-label={`Xem ảnh: ${item.title}`}
             >
               <img
                 src={item.src}
@@ -166,9 +160,6 @@ export default function VolunteerSection() {
                 <h3 className="text-white font-bold text-base sm:text-lg leading-snug drop-shadow">
                   {item.title}
                 </h3>
-                <p className="text-emerald-100/90 text-xs sm:text-sm mt-0.5">
-                  {item.subtitle}
-                </p>
               </div>
             </button>
           ))}
@@ -188,11 +179,6 @@ export default function VolunteerSection() {
             <p className="relative mt-3 text-sm text-emerald-50/90 leading-relaxed">
               Mỗi chuyến đi là một mảnh ghép của hành trình 25 năm kết nối và sẻ chia.
             </p>
-
-            <div className="relative mt-6 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-emerald-100/80">
-              <span className="w-6 h-px bg-emerald-100/60" />
-              5 khoảnh khắc
-            </div>
           </div>
         </div>
       </div>
@@ -242,7 +228,6 @@ export default function VolunteerSection() {
             />
             <figcaption className="mt-4 text-center">
               <p className="text-white font-semibold">{active.title}</p>
-              <p className="text-gray-300 text-sm mt-0.5">{active.subtitle}</p>
               <p className="text-gray-500 text-xs mt-2">
                 {activeIndex + 1} / {activities.length}
               </p>
