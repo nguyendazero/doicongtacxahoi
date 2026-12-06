@@ -178,7 +178,7 @@ export default function ImageCarousel({
 
   return (
     <div
-      className={`relative overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-700 ${className}`}
+      className={`relative h-full overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-700 ${className}`}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onTouchStart={handleTouchStart}

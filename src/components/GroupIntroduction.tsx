@@ -25,7 +25,7 @@ export default function GroupIntroduction() {
         </div>
 
         {/* Image Carousel - Horizontal sliding effect */}
-        <div className="relative aspect-[4/3] rounded-2xl overflow-hidden mb-12 border border-gray-200 dark:border-gray-700">
+        <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden mb-12 border border-gray-200 dark:border-gray-700">
           <ImageCarousel
             images={carouselImages}
             alt={groupInfo.mainImageAlt}
