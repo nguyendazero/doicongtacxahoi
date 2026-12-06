@@ -189,7 +189,7 @@ export default function ImageCarousel({
     >
       {/* Carousel track */}
       <div
-        className="flex transition-transform duration-700 ease-out"
+        className="flex h-full transition-transform duration-700 ease-out"
         style={{
           transform: `translateX(${translateX}%)`,
           width: `${carouselImages.length * 100}%`,
