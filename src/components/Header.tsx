@@ -6,6 +6,7 @@ export default function Header() {
   const cohortIds = ['khoa-1', 'khoa-2', 'khoa-3', 'khoa-4', 'khoa-5'];
   const navItems = [
     { href: '#hoat-dong-tinh-nguyen', label: 'Tình nguyện', isAnchor: true },
+    { href: '#hoat-dong-khac', label: 'Hoạt động khác', isAnchor: true },
     ...cohortIds.map((id, index) => ({ href: `#${id}`, label: `Khóa ${index + 1}`, isAnchor: true })),
     { href: '/ban-chu-nhiem', label: 'Ban Chủ Nhiệm', isAnchor: false },
   ];
