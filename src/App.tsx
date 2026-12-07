@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import NavBar from './components/NavBar';
 import Header from './components/Header';
 import GroupIntroduction from './components/GroupIntroduction';
@@ -62,6 +62,9 @@ function App() {
 
           {/* Gallery page */}
           <Route path="/thu-vien-anh" element={<GalleryPage />} />
+
+          {/* Path không tồn tại (vd. /abc): quay về trang chủ thay vì trang trắng */}
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </div>
     </BrowserRouter>
