@@ -117,13 +117,17 @@ export default function NavBar() {
     'bg-amber-50 text-amber-700 dark:bg-amber-900/25 dark:text-amber-300';
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40">
+    <header id="top" className="fixed inset-x-0 top-0 z-40">
       <div className="border-b border-amber-100/80 bg-white/85 shadow-sm backdrop-blur-xl dark:border-gray-800/80 dark:bg-gray-950/85">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           {/* Thương hiệu */}
           <Link to="/" onClick={closeAll} className="group flex shrink-0 items-center gap-2.5">
-            <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-emerald-500 text-white shadow-lg shadow-amber-500/30 transition-transform duration-300 group-hover:-rotate-6">
-              <HeartIcon className="h-5 w-5" />
+            <span className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white ring-2 ring-amber-100 shadow-md transition-transform duration-300 group-hover:scale-105 dark:ring-amber-900/50">
+              <img
+                src="/doicongtacxahoi/logodoi.jpg"
+                alt="Logo Đội Công tác Xã hội"
+                className="h-full w-full object-cover"
+              />
             </span>
             <span className="hidden leading-tight sm:block">
               <span className="block text-sm font-bold text-gray-900 dark:text-white">

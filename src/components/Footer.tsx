@@ -1,101 +1,360 @@
-import { groupInfo } from '../data/groupData';
+import { type ReactNode } from 'react';
+import { cohorts, groupInfo } from '../data/groupData';
 
-/** Footer - Phần chân trang */
+/** Thông tin liên hệ & sinh hoạt của Đội */
+const contact = {
+  founded: '22-2-2002',
+  meetingTime: '19h00 tối thứ 5 hằng tuần',
+  venue: 'Sảnh nhà đa năng C3',
+  address: '459 Tôn Đức Thắng, Trường Đại học Sư phạm – ĐHĐN, Đà Nẵng',
+  email: 'doicongtacxahoidhsp2526@gmail.com',
+  tiktok: 'https://www.tiktok.com/@ctxhspdn2202?_t=ZS-8zy9MLrKmHc&_r=1',
+  facebookName: 'Đội Công Tác Xã Hội - Trường Đại học Sư phạm - ĐHĐN',
+  map: 'https://www.google.com/maps/search/?api=1&query=459%20T%C3%B4n%20%C4%90%E1%BB%A9c%20Th%E1%BA%AFng%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng',
+};
+
+const quickLinks = [
+  { href: '#gioi-thieu', label: 'Giới thiệu' },
+  { href: '#hoat-dong-tinh-nguyen', label: 'Hoạt động tình nguyện' },
+  { href: '#hoat-dong-khac', label: 'Hoạt động khác' },
+  { href: '/ban-chu-nhiem', label: 'Ban chủ nhiệm' },
+];
+
+/** Footer - Phần chân trang với thông tin sinh hoạt và liên hệ */
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const anniversaryYear = groupInfo.foundedYear + groupInfo.anniversaryYear;
+  const facebookSearch = `https://www.facebook.com/search/top?q=${encodeURIComponent(contact.facebookName)}`;
 
   return (
-    <footer className="bg-gray-50 dark:bg-gray-950 border-t border-gray-200 dark:border-gray-800 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto">
-        {/* Main footer content */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-          {/* About */}
-          <div>
-            <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-              <svg className="w-6 h-6 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A10.075 10.075 0 0112 21c-1.205 0-2.39-.128-3.502-.36a4.053 4.053 0 01-1.886-2.54 3 3 0 00-4.683 2.72 9.075 9.075 0 003.74.477m.94-3.197a5.075 5.075 0 01-1.886-2.54 2.975 2.975 0 011.556-2.167 9.292 9.292 0 015.772 0 2.975 2.975 0 011.557 2.167 5.076 5.076 0 01-1.886 2.54M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
-              {groupInfo.name}
-            </h3>
-            <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+    <footer className="relative bg-white dark:bg-gray-950">
+      {/* Đường viền gradient trên cùng */}
+      <div className="h-1 bg-gradient-to-r from-amber-400 via-amber-500 to-emerald-500" aria-hidden="true" />
+
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+          {/* Thương hiệu */}
+          <div className="lg:col-span-4">
+            <a href="#top" className="flex items-center gap-3">
+              <img
+                src="/doicongtacxahoi/logodoi.jpg"
+                alt="Logo Đội Công tác Xã hội"
+                className="h-14 w-14 rounded-full object-cover ring-2 ring-white shadow-md dark:ring-gray-800"
+                loading="lazy"
+              />
+              <span className="leading-tight">
+                <span className="block text-base font-bold text-gray-900 dark:text-white">
+                  {groupInfo.name}
+                </span>
+                <span className="mt-0.5 block text-xs font-medium text-gray-500 dark:text-gray-400">
+                  Trường Đại học Sư phạm – ĐHĐN
+                </span>
+              </span>
+            </a>
+
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-gray-600 dark:text-gray-400">
               {groupInfo.tagline}
             </p>
-            <p className="text-gray-500 dark:text-gray-500 text-sm mt-2">
-              Thành lập năm {groupInfo.foundedYear} • Kỷ niệm {groupInfo.anniversaryYear} năm ({currentYear})
-            </p>
-          </div>
 
-          {/* Quick links */}
-          <div>
-            <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Liên kết nhanh</h3>
-            <nav aria-label="Footer navigation">
-              <ul className="space-y-2 text-sm">
-                <li><a href="#gioi-thieu" className="text-gray-600 dark:text-gray-400 hover:text-amber-600 dark:hover:text-amber-400 transition-colors">Giới thiệu nhóm</a></li>
-                <li><a href="#khoa-1" className="text-gray-600 dark:text-gray-400 hover:text-amber-600 dark:hover:text-amber-400 transition-colors">Khóa 1 - Khởi đầu</a></li>
-                <li><a href="#khoa-2" className="text-gray-600 dark:text-gray-400 hover:text-amber-600 dark:hover:text-amber-400 transition-colors">Khóa 2 - Vươn xa</a></li>
-                <li><a href="#khoa-3" className="text-gray-600 dark:text-gray-400 hover:text-amber-600 dark:hover:text-amber-400 transition-colors">Khóa 3 - Đổi mới</a></li>
-                <li><a href="#khoa-4" className="text-gray-600 dark:text-gray-400 hover:text-amber-600 dark:hover:text-amber-400 transition-colors">Khóa 4 - Mở rộng</a></li>
-                <li><a href="#khoa-5" className="text-gray-600 dark:text-gray-400 hover:text-amber-600 dark:hover:text-amber-400 transition-colors">Khóa 5 - Thương nối</a></li>
-              </ul>
-            </nav>
-          </div>
-
-          {/* Contact / QR info */}
-          <div>
-            <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-              <svg className="w-6 h-6 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
-              </svg>
-              Chia sẻ & Liên hệ
-            </h3>
-            <p className="text-gray-600 dark:text-gray-400 text-sm mb-4">
-              Quét mã QR để chia sẻ trang kỷ niệm này với bạn bè, người thân và các thành viên khác.
-            </p>
-            <div className="flex items-center gap-4">
-              <button
-                className="px-4 py-2 bg-amber-600 text-white text-sm font-medium rounded-lg hover:bg-amber-700 transition-colors flex items-center gap-2"
-                onClick={() => navigator.clipboard.writeText(window.location.href)}
-                aria-label="Copy link trang web"
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                </svg>
-                Copy link
-              </button>
-              <button
-                className="px-4 py-2 bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-sm font-medium rounded-lg hover:bg-gray-300 dark:hover:bg-gray-700 transition-colors flex items-center gap-2"
-                onClick={() => window.print()}
-                aria-label="In trang web"
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-                </svg>
-                In trang
-              </button>
+            <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-700 dark:border-amber-800/60 dark:bg-amber-900/20 dark:text-amber-300">
+              <span className="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true" />
+              Kỷ niệm {groupInfo.anniversaryYear} năm thành lập ({anniversaryYear})
             </div>
+
+            {/* Mạng xã hội */}
+            <div className="mt-6 flex items-center gap-3">
+              <a
+                href={contact.tiktok}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TikTok Đội Công tác Xã hội"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 text-gray-600 transition-colors hover:border-amber-300 hover:text-amber-600 dark:border-gray-800 dark:text-gray-300 dark:hover:border-amber-700 dark:hover:text-amber-400"
+              >
+                <TikTokIcon className="h-4 w-4" />
+              </a>
+              <a
+                href={facebookSearch}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook Đội Công tác Xã hội"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 text-gray-600 transition-colors hover:border-amber-300 hover:text-amber-600 dark:border-gray-800 dark:text-gray-300 dark:hover:border-amber-700 dark:hover:text-amber-400"
+              >
+                <FacebookIcon className="h-4 w-4" />
+              </a>
+              <a
+                href={`mailto:${contact.email}`}
+                aria-label="Gửi email cho Đội"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 text-gray-600 transition-colors hover:border-amber-300 hover:text-amber-600 dark:border-gray-800 dark:text-gray-300 dark:hover:border-amber-700 dark:hover:text-amber-400"
+              >
+                <MailIcon className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+
+          {/* Thông tin sinh hoạt */}
+          <div className="lg:col-span-3">
+            <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-gray-900 dark:text-white">
+              Thông tin sinh hoạt
+            </h3>
+            <ul className="mt-4 space-y-3.5 text-sm">
+              <ContactRow icon={<CalendarIcon className="h-4 w-4" />} label="Thành lập" value={contact.founded} />
+              <ContactRow icon={<ClockIcon className="h-4 w-4" />} label="Thời gian" value={contact.meetingTime} />
+              <ContactRow icon={<MapPinIcon className="h-4 w-4" />} label="Địa điểm" value={contact.venue} />
+              <li>
+                <a
+                  href={contact.map}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-start gap-3 text-gray-600 transition-colors hover:text-amber-700 dark:text-gray-400 dark:hover:text-amber-300"
+                >
+                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-900/25 dark:text-emerald-400">
+                    <MapIcon className="h-4 w-4" />
+                  </span>
+                  <span>
+                    <span className="block text-[11px] font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">
+                      Địa chỉ
+                    </span>
+                    <span className="mt-0.5 block leading-relaxed group-hover:underline">
+                      {contact.address}
+                    </span>
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Liên kết nhanh */}
+          <div className="lg:col-span-2">
+            <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-gray-900 dark:text-white">
+              Khám phá
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {quickLinks.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className="inline-flex items-center gap-1.5 text-gray-600 transition-colors hover:text-amber-700 dark:text-gray-400 dark:hover:text-amber-300"
+                  >
+                    <span className="h-1 w-1 rounded-full bg-amber-400" aria-hidden="true" />
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+              {cohorts.map((cohort, index) => (
+                <li key={cohort.id}>
+                  <a
+                    href={`#${cohort.id}`}
+                    className="inline-flex items-center gap-1.5 text-gray-600 transition-colors hover:text-amber-700 dark:text-gray-400 dark:hover:text-amber-300"
+                  >
+                    <span className="h-1 w-1 rounded-full bg-emerald-400" aria-hidden="true" />
+                    Khóa {index + 1}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Liên hệ */}
+          <div className="lg:col-span-3">
+            <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-gray-900 dark:text-white">
+              Liên hệ
+            </h3>
+            <ul className="mt-4 space-y-3 text-sm">
+              <li>
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="flex items-start gap-2.5 text-gray-600 transition-colors hover:text-amber-700 dark:text-gray-400 dark:hover:text-amber-300"
+                >
+                  <MailIcon className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
+                  <span className="break-all leading-relaxed">{contact.email}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={facebookSearch}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-2.5 text-gray-600 transition-colors hover:text-amber-700 dark:text-gray-400 dark:hover:text-amber-300"
+                >
+                  <FacebookIcon className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
+                  <span className="leading-relaxed">
+                    Messenger
+                    <span className="mt-0.5 block text-xs text-gray-500 dark:text-gray-500">
+                      {contact.facebookName}
+                    </span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={contact.tiktok}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-2.5 text-gray-600 transition-colors hover:text-amber-700 dark:text-gray-400 dark:hover:text-amber-300"
+                >
+                  <TikTokIcon className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
+                  <span className="leading-relaxed">
+                    TikTok
+                    <span className="mt-0.5 block text-xs text-gray-500 dark:text-gray-500">@ctxhspdn2202</span>
+                  </span>
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
 
-        {/* Divider */}
-        <div className="border-t border-gray-200 dark:border-gray-800 mb-8" aria-hidden="true" />
+        {/* Đường phân cách */}
+        <div className="my-10 h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent dark:via-gray-800" aria-hidden="true" />
 
-        {/* Bottom bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500 dark:text-gray-400">
-          <p>
-            © {currentYear} {groupInfo.name}. Mọi quyền được bảo lưu.
+        {/* Thanh cuối */}
+        <div className="flex flex-col items-center justify-between gap-4 text-xs text-gray-500 dark:text-gray-500 md:flex-row">
+          <p className="text-center md:text-left">
+            © {currentYear} {groupInfo.name} — Trường Đại học Sư phạm, Đại học Đà Nẵng.
+            <span className="mx-1 hidden sm:inline">·</span>
+            <span className="block sm:inline">Mọi quyền được bảo lưu.</span>
           </p>
-          <p className="text-xs">
-            Website tĩnh được xây dựng với ❤️ bằng React + Vite + Tailwind CSS • Deploy trên GitHub Pages
-          </p>
-          <div className="flex items-center gap-4">
-            <a href="https://github.com/nguyendazero/doicongtacxahoi" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-amber-500 transition-colors" aria-label="GitHub repository">
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
-              </svg>
+
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={() => navigator.clipboard.writeText(window.location.href)}
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-amber-600 dark:hover:text-amber-400"
+              aria-label="Sao chép liên kết trang"
+            >
+              <CopyIcon className="h-3.5 w-3.5" />
+              Sao chép liên kết
+            </button>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-amber-600 dark:hover:text-amber-400"
+              aria-label="In trang"
+            >
+              <PrintIcon className="h-3.5 w-3.5" />
+              In trang
+            </button>
+            <a
+              href="https://github.com/nguyendazero/doicongtacxahoi"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-amber-600 dark:hover:text-amber-400"
+              aria-label="Mã nguồn trên GitHub"
+            >
+              <GitHubIcon className="h-4 w-4" />
+              GitHub
             </a>
           </div>
         </div>
       </div>
     </footer>
+  );
+}
+
+interface ContactRowProps {
+  icon: ReactNode;
+  label: string;
+  value: string;
+}
+
+function ContactRow({ icon, label, value }: ContactRowProps) {
+  return (
+    <li className="flex items-start gap-3">
+      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-600 dark:bg-amber-900/25 dark:text-amber-400">
+        {icon}
+      </span>
+      <span>
+        <span className="block text-[11px] font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">
+          {label}
+        </span>
+        <span className="mt-0.5 block text-gray-700 dark:text-gray-300">{value}</span>
+      </span>
+    </li>
+  );
+}
+
+/* ---------- Icons ---------- */
+
+function CalendarIcon({ className = 'h-4 w-4' }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24" aria-hidden="true">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M8 3v4m8-4v4M4 9h16M5 21h14a1 1 0 001-1V6a1 1 0 00-1-1H5a1 1 0 00-1 1v14a1 1 0 001 1z" />
+    </svg>
+  );
+}
+
+function ClockIcon({ className = 'h-4 w-4' }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path strokeLinecap="round" strokeLinejoin="round" d="M12 7v5l3 2" />
+    </svg>
+  );
+}
+
+function MapPinIcon({ className = 'h-4 w-4' }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24" aria-hidden="true">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M12 21s7-5.1 7-11a7 7 0 10-14 0c0 5.9 7 11 7 11z" />
+      <circle cx="12" cy="10" r="2.6" />
+    </svg>
+  );
+}
+
+function MapIcon({ className = 'h-4 w-4' }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24" aria-hidden="true">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9 4L3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4z" />
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9 4v13m6-10.5v13" />
+    </svg>
+  );
+}
+
+function MailIcon({ className = 'h-4 w-4' }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path strokeLinecap="round" strokeLinejoin="round" d="M3.5 6.5l8.5 6 8.5-6" />
+    </svg>
+  );
+}
+
+function FacebookIcon({ className = 'h-4 w-4' }: { className?: string }) {
+  return (
+    <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M24 12.073C24 5.446 18.627 0 12 0S0 5.446 0 12.073c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+    </svg>
+  );
+}
+
+function TikTokIcon({ className = 'h-4 w-4' }: { className?: string }) {
+  return (
+    <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
+    </svg>
+  );
+}
+
+function CopyIcon({ className = 'h-4 w-4' }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="9" y="9" width="11" height="11" rx="2" />
+      <path strokeLinecap="round" d="M15 5.5A1.5 1.5 0 0013.5 4h-8A1.5 1.5 0 004 5.5v8A1.5 1.5 0 005.5 15" />
+    </svg>
+  );
+}
+
+function PrintIcon({ className = 'h-4 w-4' }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24" aria-hidden="true">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M7 9V4h10v5M7 17H5a2 2 0 01-2-2v-4a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2h-2m-10 0v4h10v-4H7z" />
+    </svg>
+  );
+}
+
+function GitHubIcon({ className = 'h-4 w-4' }: { className?: string }) {
+  return (
+    <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
+    </svg>
   );
 }
