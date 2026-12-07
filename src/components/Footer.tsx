@@ -32,9 +32,9 @@ export default function Footer() {
       <div className="h-1 bg-gradient-to-r from-amber-400 via-amber-500 to-emerald-500" aria-hidden="true" />
 
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Thương hiệu */}
-          <div className="lg:col-span-4">
+          <div className="sm:col-span-2 lg:col-span-4">
             <a href="#top" className="flex items-center gap-3">
               <img
                 src="/doicongtacxahoi/logodoi.jpg"
@@ -92,7 +92,7 @@ export default function Footer() {
           </div>
 
           {/* Thông tin sinh hoạt */}
-          <div className="lg:col-span-3">
+          <div className="sm:col-span-2 lg:col-span-3">
             <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-gray-900 dark:text-white">
               Thông tin sinh hoạt
             </h3>
