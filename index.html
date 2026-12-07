@@ -4,6 +4,20 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/doicongtacxahoi/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Khôi phục URL sâu (deep link) sau khi 404.html chuyển hướng về index.html
+      (function () {
+        try {
+          var redirect = sessionStorage.getItem('spa-redirect');
+          if (redirect) {
+            sessionStorage.removeItem('spa-redirect');
+            window.history.replaceState(null, '', '/doicongtacxahoi' + redirect);
+          }
+        } catch (e) {
+          /* không có sessionStorage: giữ nguyên URL hiện tại */
+        }
+      })();
+    </script>
     <meta name="theme-color" content="#fffbeb" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#030712" media="(prefers-color-scheme: dark)" />
     <meta

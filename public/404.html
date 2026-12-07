@@ -1,26 +1,38 @@
 <!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <title>Redirecting...</title>
-  <script>
-    // GitHub Pages SPA fallback
-    // Redirects all 404s to index.html with the path preserved
-    var pathSegments = window.location.pathname.split('/').filter(Boolean);
-    // Remove repo name from path (first segment)
-    if (pathSegments[0] === 'doicongtacxahoi') {
-      pathSegments.shift();
-    }
-    var newPath = '/' + pathSegments.join('/');
-    // Preserve query string and hash
-    var newUrl = window.location.origin + '/doicongtacxahoi' + newPath + window.location.search + window.location.hash;
-    // Replace current entry in history to avoid back-button loops
-    window.history.replaceState(null, '', newUrl);
-    // Redirect to index.html
-    window.location.href = '/doicongtacxahoi/';
-  </script>
-</head>
-<body>
-  <p>Redirecting to main page...</p>
-</body>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đang chuyển trang...</title>
+    <script>
+      // GitHub Pages không hỗ trợ SPA: mọi path không tồn tại đều trả về 404.html.
+      // Lưu path gốc (kèm query + hash) vào sessionStorage rồi quay về index.html;
+      // index.html sẽ khôi phục lại URL trước khi React Router khởi động.
+      (function () {
+        var base = '/doicongtacxahoi';
+        var path = window.location.pathname;
+
+        if (path.indexOf(base) === 0) {
+          path = path.slice(base.length);
+        }
+        if (!path) {
+          path = '/';
+        }
+
+        try {
+          sessionStorage.setItem(
+            'spa-redirect',
+            path + window.location.search + window.location.hash
+          );
+        } catch (e) {
+          /* sessionStorage bị chặn (chế độ riêng tư): bỏ qua, về trang chủ */
+        }
+
+        window.location.replace(base + '/');
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Đang chuyển trang...</p>
+  </body>
 </html>
