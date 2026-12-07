@@ -1,18 +1,10 @@
 import { Link } from 'react-router-dom';
 import { groupInfo } from '../data/groupData';
 
-/** Header - Phần đầu trang với tên nhóm, slogan, navigation anchors */
+/** Header - Phần mở đầu trang với tên nhóm, slogan và CTA */
 export default function Header() {
-  const cohortIds = ['khoa-1', 'khoa-2', 'khoa-3', 'khoa-4', 'khoa-5'];
-  const navItems = [
-    { href: '#hoat-dong-tinh-nguyen', label: 'Tình nguyện', isAnchor: true },
-    { href: '#hoat-dong-khac', label: 'Hoạt động khác', isAnchor: true },
-    ...cohortIds.map((id, index) => ({ href: `#${id}`, label: `Khóa ${index + 1}`, isAnchor: true })),
-    { href: '/ban-chu-nhiem', label: 'Ban Chủ Nhiệm', isAnchor: false },
-  ];
-
   return (
-    <header className="relative min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-amber-50 via-white to-emerald-50 dark:from-amber-900/20 dark:via-gray-900 dark:to-emerald-900/20 px-4 sm:px-6 lg:px-8">
+    <header className="relative min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-amber-50 via-white to-emerald-50 dark:from-amber-900/20 dark:via-gray-900 dark:to-emerald-900/20 px-4 sm:px-6 lg:px-8 pt-24">
       {/* Background decorative elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute -top-40 -right-40 w-80 h-80 bg-amber-200/30 rounded-full blur-3xl animate-pulse" aria-hidden="true" />
@@ -54,28 +46,24 @@ export default function Header() {
           </div>
         </div>
 
-        {/* Navigation anchors */}
-        <nav className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8" aria-label="Điều hướng các khóa">
-          {navItems.map((item) => (
-            item.isAnchor ? (
-              <a
-                key={item.href}
-                href={item.href}
-                className="px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-amber-600 dark:hover:text-amber-400 transition-colors rounded-full bg-white/60 dark:bg-gray-800/60 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:border-amber-300 dark:hover:border-amber-700"
-              >
-                {item.label}
-              </a>
-            ) : (
-              <Link
-                key={item.href}
-                to={item.href}
-                className="px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-amber-600 dark:hover:text-amber-400 transition-colors rounded-full bg-white/60 dark:bg-gray-800/60 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:border-amber-300 dark:hover:border-amber-700"
-              >
-                {item.label}
-              </Link>
-            )
-          ))}
-        </nav>
+        {/* CTA */}
+        <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
+          <a
+            href="#gioi-thieu"
+            className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white rounded-full bg-gradient-to-r from-amber-500 to-emerald-600 shadow-lg shadow-amber-500/30 hover:from-amber-600 hover:to-emerald-700 hover:shadow-xl transition-all"
+          >
+            Khám phá hành trình
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
+          <Link
+            to="/ban-chu-nhiem"
+            className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-gray-700 dark:text-gray-200 rounded-full bg-white/70 dark:bg-gray-800/70 backdrop-blur-sm border border-gray-200 dark:border-gray-700 hover:border-amber-300 dark:hover:border-amber-700 hover:text-amber-700 dark:hover:text-amber-300 transition-all"
+          >
+            Ban Chủ Nhiệm
+          </Link>
+        </div>
 
         {/* Scroll indicator */}
         <div className="flex flex-col items-center gap-2 text-gray-400 dark:text-gray-500 animate-bounce">

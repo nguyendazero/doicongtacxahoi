@@ -9,25 +9,8 @@ export default function ExecutiveBoardPage() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950">
-      {/* Header / Back navigation */}
-      <header className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800 sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <Link
-              to="/"
-              className="flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-              <span className="hidden sm:inline">Quay lại trang chủ</span>
-            </Link>
-          </div>
-        </div>
-      </header>
-
       {/* Main content */}
-      <main className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8">
+      <main className="px-4 pt-24 pb-12 sm:px-6 sm:pt-28 lg:px-8 lg:pb-20">
         {/* Background decoration */}
         <div className="fixed inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-64 bg-gradient-to-b from-amber-50 dark:from-amber-900/20 opacity-50" />
