@@ -44,6 +44,33 @@ const wishCardThemes: WishCardTheme[] = [
   { border: 'border-lime-200 dark:border-lime-800/70', bg: 'bg-gradient-to-br from-white to-lime-50/70 dark:from-gray-900 dark:to-lime-950/30', accentBg: 'from-lime-400 to-emerald-500', rotate: 'rotate-3', icon: 'cloud' },
 ];
 
+/** Các bộ sticker emoji nổi quanh viền ô lời chúc, xoay vòng theo vị trí */
+const stickerSets: string[][] = [
+  ['✨', '💖', '🌸', '⭐'],
+  ['🎉', '💫', '🌈', '💌'],
+  ['💕', '🌺', '🍀', '🎊'],
+  ['🌟', '💝', '🌷', '✨'],
+  ['💖', '🌸', '⭐', '🎉'],
+];
+
+/** Vị trí các sticker quanh viền (tránh góc trên phải đã có huy hiệu) */
+const stickerPositions = [
+  'left-2 top-2',
+  'left-1/2 top-1 -translate-x-1/2',
+  'right-12 top-2',
+  'left-2 bottom-2',
+  'right-2 bottom-2',
+];
+
+/** Animation nhẹ cho từng sticker */
+const stickerAnimations = [
+  'animate-pulse',
+  'animate-bounce',
+  'animate-pulse',
+  'animate-bounce',
+  'animate-pulse',
+];
+
 const hasSheet = Boolean(wishWallConfig.csvUrl);
 
 /**
@@ -228,12 +255,38 @@ export default function WishWallSection() {
               const isLong = wish.message.length > 260;
               const isExpanded = expanded.includes(wish.id);
               const theme = wishCardThemes[index % wishCardThemes.length]!;
+              const stickers = stickerSets[index % stickerSets.length]!;
 
               return (
                 <article
                   key={wish.id}
                   className={`relative mb-4 break-inside-avoid overflow-hidden rounded-2xl border-2 p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg ${theme.border} ${theme.bg}`}
                 >
+                  {/* Hoa văn chấm bi nền */}
+                  <div
+                    className="pointer-events-none absolute inset-0 opacity-[0.35] dark:opacity-[0.18]"
+                    aria-hidden="true"
+                    style={{
+                      backgroundImage:
+                        'radial-gradient(circle, currentColor 1.2px, transparent 1.4px)',
+                      backgroundSize: '18px 18px',
+                      color: 'rgba(120, 120, 120, 0.55)',
+                    }}
+                  />
+
+                  {/* Sticker emoji nổi xung quanh viền */}
+                  <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+                    {stickers.map((emoji, stickerIndex) => (
+                      <span
+                        key={stickerIndex}
+                        className={`absolute select-none text-base opacity-70 ${stickerPositions[stickerIndex]} ${stickerAnimations[stickerIndex]}`}
+                        style={{ animationDelay: `${stickerIndex * 0.35}s` }}
+                      >
+                        {emoji}
+                      </span>
+                    ))}
+                  </div>
+
                   {/* Huy hiệu cute ở góc trên phải */}
                   <span
                     className={`pointer-events-none absolute -right-2 -top-2 flex h-11 w-11 items-center justify-center rounded-full border-2 border-white bg-gradient-to-br text-white shadow-md ${theme.accentBg} ${theme.rotate}`}
