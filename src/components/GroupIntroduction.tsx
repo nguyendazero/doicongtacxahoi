@@ -3,11 +3,10 @@ import ImageCarousel from './ImageCarousel';
 
 /** GroupIntroduction - Phần giới thiệu chung về nhóm */
 export default function GroupIntroduction() {
-  // Three background images for the carousel
+  // Two background images for the carousel (background3 bị nhòe nên đã bỏ)
   const carouselImages = [
     '/doicongtacxahoi/background.jpg',
     '/doicongtacxahoi/background2.jpg',
-    '/doicongtacxahoi/background3.jpg',
   ];
 
   return (
@@ -48,10 +47,11 @@ export default function GroupIntroduction() {
         </div>
 
         {/* Key stats */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-12 pt-8 border-t border-gray-200 dark:border-gray-800">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-12 pt-8 border-t border-gray-200 dark:border-gray-800">
           <StatCard number="25" label="Năm hoạt động" icon="calendar" color="amber" />
           <StatCard number="25" label="Khóa đã qua" icon="users" color="emerald" />
           <StatCard number="800+" label="Thành viên" icon="user-group" color="blue" />
+          <StatCard number="50+" label="Chương trình" icon="heart" color="rose" />
         </div>
       </div>
     </section>
