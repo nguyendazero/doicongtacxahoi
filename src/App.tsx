@@ -6,9 +6,9 @@ import GroupIntroduction from './components/GroupIntroduction';
 import VolunteerSection from './components/VolunteerSection';
 import OtherActivitiesSection from './components/OtherActivitiesSection';
 import CohortSection from './components/CohortSection';
-import GallerySection from './components/GallerySection';
 import Footer from './components/Footer';
 import ExecutiveBoardPage from './pages/ExecutiveBoardPage';
+import GalleryPage from './pages/GalleryPage';
 import { cohorts } from './data/groupData';
 
 /** Tự động cuộn tới section khi URL có hash (điều hướng từ trang khác) */
@@ -52,7 +52,6 @@ function App() {
                 {cohorts.map((cohort) => (
                   <CohortSection key={cohort.id} cohort={cohort} />
                 ))}
-                <GallerySection />
                 <Footer />
               </>
             }
@@ -60,6 +59,9 @@ function App() {
 
           {/* Executive Board page */}
           <Route path="/ban-chu-nhiem" element={<ExecutiveBoardPage />} />
+
+          {/* Gallery page */}
+          <Route path="/thu-vien-anh" element={<GalleryPage />} />
         </Routes>
       </div>
     </BrowserRouter>

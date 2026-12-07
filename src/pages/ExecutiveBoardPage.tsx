@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { executiveBoard } from '../data/groupData';
+import Footer from '../components/Footer';
 
 /** ExecutiveBoardPage - Trang riêng cho Ban Chủ Nhiệm */
 export default function ExecutiveBoardPage() {
@@ -110,6 +111,8 @@ export default function ExecutiveBoardPage() {
           </div>
         </div>
       </main>
+
+      <Footer />
     </div>
   );
 }

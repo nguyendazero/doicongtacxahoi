@@ -31,7 +31,6 @@ const sectionIds = [
   'hoat-dong-tinh-nguyen',
   'hoat-dong-khac',
   ...cohorts.map((cohort) => cohort.id),
-  'thu-vien-anh',
 ];
 
 /** Header - Thanh điều hướng cố định với dropdown cho Hoạt động và Khóa */
@@ -45,6 +44,7 @@ export default function NavBar() {
 
   const isHome = location.pathname === '/';
   const isBoard = location.pathname === '/ban-chu-nhiem';
+  const isGallery = location.pathname === '/thu-vien-anh';
 
   const closeAll = useCallback(() => {
     setOpenMenu(null);
@@ -109,7 +109,7 @@ export default function NavBar() {
   const introActive = activeId === 'gioi-thieu';
   const activitiesActive = activeId.startsWith('hoat-dong');
   const cohortsActive = activeId.startsWith('khoa-');
-  const galleryActive = activeId === 'thu-vien-anh';
+  const galleryActive = isGallery;
 
   const itemBase =
     'relative flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition-colors';
@@ -304,14 +304,14 @@ export default function NavBar() {
               {isBoard && <ActiveBar />}
             </Link>
 
-            <button
-              type="button"
-              onClick={() => goToSection('thu-vien-anh')}
+            <Link
+              to="/thu-vien-anh"
+              onClick={closeAll}
               className={`${itemBase} ${galleryActive ? itemActive : itemIdle}`}
             >
               Thư viện ảnh
               {galleryActive && <ActiveBar />}
-            </button>
+            </Link>
           </nav>
 
           {/* Nút menu mobile */}
@@ -399,9 +399,9 @@ export default function NavBar() {
             <ArrowIcon className="ml-auto h-4 w-4 opacity-50" />
           </Link>
 
-          <button
-            type="button"
-            onClick={() => goToSection('thu-vien-anh')}
+          <Link
+            to="/thu-vien-anh"
+            onClick={closeAll}
             className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-gray-800 transition-colors hover:bg-amber-50 dark:text-gray-100 dark:hover:bg-gray-800"
           >
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-violet-100 text-violet-600 dark:bg-violet-900/40 dark:text-violet-300">
@@ -409,7 +409,7 @@ export default function NavBar() {
             </span>
             Thư viện ảnh
             <ArrowIcon className="ml-auto h-4 w-4 opacity-50" />
-          </button>
+          </Link>
         </nav>
       </div>
     </header>

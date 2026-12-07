@@ -1,4 +1,5 @@
 import { type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { cohorts, groupInfo } from '../data/groupData';
 
 /** Thông tin liên hệ & sinh hoạt của Đội */
@@ -14,11 +15,11 @@ const contact = {
 };
 
 const quickLinks = [
-  { href: '#gioi-thieu', label: 'Giới thiệu' },
-  { href: '#hoat-dong-tinh-nguyen', label: 'Hoạt động tình nguyện' },
-  { href: '#hoat-dong-khac', label: 'Hoạt động khác' },
-  { href: '#thu-vien-anh', label: 'Thư viện ảnh' },
-  { href: '/ban-chu-nhiem', label: 'Ban chủ nhiệm' },
+  { to: '/#gioi-thieu', label: 'Giới thiệu' },
+  { to: '/#hoat-dong-tinh-nguyen', label: 'Hoạt động tình nguyện' },
+  { to: '/#hoat-dong-khac', label: 'Hoạt động khác' },
+  { to: '/thu-vien-anh', label: 'Thư viện ảnh' },
+  { to: '/ban-chu-nhiem', label: 'Ban chủ nhiệm' },
 ];
 
 /** Footer - Phần chân trang với thông tin sinh hoạt và liên hệ */
@@ -131,25 +132,25 @@ export default function Footer() {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {quickLinks.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
+                <li key={link.to}>
+                  <Link
+                    to={link.to}
                     className="inline-flex items-center gap-1.5 text-gray-600 transition-colors hover:text-amber-700 dark:text-gray-400 dark:hover:text-amber-300"
                   >
                     <span className="h-1 w-1 rounded-full bg-amber-400" aria-hidden="true" />
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
               {cohorts.map((cohort, index) => (
                 <li key={cohort.id}>
-                  <a
-                    href={`#${cohort.id}`}
+                  <Link
+                    to={`/#${cohort.id}`}
                     className="inline-flex items-center gap-1.5 text-gray-600 transition-colors hover:text-amber-700 dark:text-gray-400 dark:hover:text-amber-300"
                   >
                     <span className="h-1 w-1 rounded-full bg-emerald-400" aria-hidden="true" />
                     Khóa {index + 1}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
