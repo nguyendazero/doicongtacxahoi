@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { groupInfo } from '../data/groupData';
+import Countdown from './Countdown';
 
 /** Header - Phần mở đầu trang với tên nhóm, slogan và CTA */
 export default function Header() {
@@ -45,6 +46,9 @@ export default function Header() {
             <span className="block text-2xl font-bold text-emerald-600 dark:text-emerald-400">{groupInfo.anniversaryYear} năm</span>
           </div>
         </div>
+
+        {/* Đếm ngược tới ngày kỷ niệm */}
+        <Countdown target={groupInfo.anniversaryDate} dateLabel={groupInfo.anniversaryDateLabel} />
 
         {/* CTA */}
         <div className="flex flex-wrap items-center justify-center gap-3 mb-10">

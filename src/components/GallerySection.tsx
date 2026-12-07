@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import ImageLightbox, { type LightboxImage } from './ImageLightbox';
+import { responsiveImage } from '../utils/image';
 import {
   galleryCategoryLabels,
   galleryFilters,
@@ -129,7 +130,10 @@ export default function GallerySection() {
             >
               <div className={image.wide ? 'aspect-[3/2]' : 'aspect-square'}>
                 <img
-                  src={image.src}
+                  {...responsiveImage(
+                    image.src,
+                    '(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw'
+                  )}
                   alt={image.alt}
                   className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   loading="lazy"

@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { responsiveImage } from '../utils/image';
 
 interface ImageCarouselProps {
   images: string[];
@@ -204,7 +205,7 @@ export default function ImageCarousel({
           >
             <div className="relative" style={{ aspectRatio }}>
               <img
-                src={img}
+                {...responsiveImage(img)}
                 alt={`${alt} ${
                   idx === 0
                     ? '(last)'

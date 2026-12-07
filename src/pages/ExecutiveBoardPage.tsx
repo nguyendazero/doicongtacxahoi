@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { executiveBoard } from '../data/groupData';
 import Footer from '../components/Footer';
+import { responsiveImage } from '../utils/image';
 
 /** ExecutiveBoardPage - Trang riêng cho Ban Chủ Nhiệm */
 export default function ExecutiveBoardPage() {
@@ -162,7 +163,7 @@ function ExecutiveMemberCard({ member, index, size = 'normal', isTeamLeader = fa
       <div className="relative overflow-hidden bg-gradient-to-br from-amber-100 to-emerald-100 dark:from-amber-900/20 dark:to-emerald-900/20">
         <div className={`w-full ${cfg.avatarHeight}`}>
           <img
-            src={member.avatar}
+            {...responsiveImage(member.avatar, '(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 100vw')}
             alt={`${member.name} - ${member.position}`}
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             loading="lazy"

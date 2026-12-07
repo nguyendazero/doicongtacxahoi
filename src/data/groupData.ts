@@ -35,6 +35,10 @@ export interface GroupInfo {
   description: string;
   foundedYear: number;
   anniversaryYear: number;
+  /** Ngày diễn ra lễ kỷ niệm (ISO 8601), dùng cho đếm ngược */
+  anniversaryDate: string;
+  /** Nhãn hiển thị của ngày kỷ niệm */
+  anniversaryDateLabel: string;
   mainImage: string;
   mainImageAlt: string;
 }
@@ -51,6 +55,8 @@ export const groupInfo: GroupInfo = {
   qua 25 khóa đã và đang gắn bó với đội. Mời bạn cùng duyệt qua hành trình 25 năm đầy cảm xúc!`,
   foundedYear: 2002,
   anniversaryYear: 25,
+  anniversaryDate: '2027-02-22T08:00:00+07:00',
+  anniversaryDateLabel: '22-02-2027',
   mainImage: '/doicongtacxahoi/background.jpg',
   mainImageAlt: 'Đội Công tác Xã hội - 25 năm tuổi',
 };

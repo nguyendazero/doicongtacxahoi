@@ -1,4 +1,12 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type ReactNode,
+  type RefObject,
+} from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { cohorts, groupInfo } from '../data/groupData';
 
@@ -42,6 +50,19 @@ export default function NavBar() {
   const location = useLocation();
   const navigate = useNavigate();
 
+  // Đếm ngược / a11y cho dropdown
+  const activitiesTriggerRef = useRef<HTMLButtonElement>(null);
+  const activitiesPanelRef = useRef<HTMLDivElement>(null);
+  const cohortsTriggerRef = useRef<HTMLButtonElement>(null);
+  const cohortsPanelRef = useRef<HTMLDivElement>(null);
+
+  // Chủ đề sáng/tối (khởi tạo theo class đã set trong index.html)
+  const [theme, setTheme] = useState<'light' | 'dark'>(() =>
+    typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
+      ? 'dark'
+      : 'light'
+  );
+
   const isHome = location.pathname === '/';
   const isBoard = location.pathname === '/ban-chu-nhiem';
   const isGallery = location.pathname === '/thu-vien-anh';
@@ -64,6 +85,100 @@ export default function NavBar() {
     },
     [closeAll, isHome, navigate]
   );
+
+  /** Đưa focus vào mục đầu/cuối của một dropdown đang mở */
+  const focusMenuItem = (panel: HTMLDivElement | null, position: 'first' | 'last' = 'first') => {
+    const items = panel?.querySelectorAll<HTMLElement>('[data-menu-item]');
+    if (!items?.length) return;
+    items[position === 'first' ? 0 : items.length - 1]?.focus();
+  };
+
+  /** ArrowDown/ArrowUp trên nút trigger: mở dropdown và focus mục tương ứng */
+  const handleTriggerKeyDown = (
+    event: ReactKeyboardEvent<HTMLButtonElement>,
+    menu: MenuKey,
+    panelRef: RefObject<HTMLDivElement | null>
+  ) => {
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    event.preventDefault();
+    setOpenMenu(menu);
+    requestAnimationFrame(() =>
+      focusMenuItem(panelRef.current, event.key === 'ArrowDown' ? 'first' : 'last')
+    );
+  };
+
+  /** Điều hướng bằng phím trong dropdown; Escape đóng và trả focus về trigger */
+  const handleMenuKeyDown = (
+    event: ReactKeyboardEvent<HTMLDivElement>,
+    triggerRef: RefObject<HTMLButtonElement | null>,
+    panelRef: RefObject<HTMLDivElement | null>
+  ) => {
+    if (event.key === 'Escape') {
+      event.stopPropagation();
+      setOpenMenu(null);
+      triggerRef.current?.focus();
+      return;
+    }
+
+    const items = Array.from(
+      panelRef.current?.querySelectorAll<HTMLElement>('[data-menu-item]') ?? []
+    );
+    if (!items.length) return;
+
+    const currentIndex = items.indexOf(document.activeElement as HTMLElement);
+
+    switch (event.key) {
+      case 'ArrowDown':
+        event.preventDefault();
+        items[(currentIndex + 1) % items.length]?.focus();
+        break;
+      case 'ArrowUp':
+        event.preventDefault();
+        items[Math.max(currentIndex - 1, 0)]?.focus();
+        break;
+      case 'Home':
+        event.preventDefault();
+        items[0]?.focus();
+        break;
+      case 'End':
+        event.preventDefault();
+        items[items.length - 1]?.focus();
+        break;
+      default:
+        break;
+    }
+  };
+
+  /** Bật/tắt giao diện sáng – tối và ghi nhớ lựa chọn */
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    document.documentElement.classList.toggle('dark', next === 'dark');
+    try {
+      localStorage.setItem('theme', next);
+    } catch {
+      /* Trình duyệt chặn localStorage: chỉ áp dụng cho phiên hiện tại */
+    }
+  };
+
+  // Khi người dùng chưa tự chọn, vẫn theo cài đặt hệ điều hành lúc đang mở trang
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = (event: MediaQueryListEvent) => {
+      let saved: string | null = null;
+      try {
+        saved = localStorage.getItem('theme');
+      } catch {
+        /* bỏ qua */
+      }
+      if (saved) return;
+      document.documentElement.classList.toggle('dark', event.matches);
+      setTheme(event.matches ? 'dark' : 'light');
+    };
+
+    media.addEventListener('change', onChange);
+    return () => media.removeEventListener('change', onChange);
+  }, []);
 
   // Đóng toàn bộ menu khi chuyển trang
   useEffect(() => {
@@ -163,11 +278,18 @@ export default function NavBar() {
                   setOpenMenu((menu) => (menu === 'activities' ? null : menu));
                 }
               }}
+              onKeyDown={(event) =>
+                handleMenuKeyDown(event, activitiesTriggerRef, activitiesPanelRef)
+              }
             >
               <button
+                ref={activitiesTriggerRef}
                 type="button"
                 aria-haspopup="true"
                 aria-expanded={openMenu === 'activities'}
+                onKeyDown={(event) =>
+                  handleTriggerKeyDown(event, 'activities', activitiesPanelRef)
+                }
                 onClick={() =>
                   setOpenMenu((menu) => (menu === 'activities' ? null : 'activities'))
                 }
@@ -183,6 +305,9 @@ export default function NavBar() {
               </button>
 
               <div
+                ref={activitiesPanelRef}
+                role="menu"
+                aria-label="Hoạt động"
                 className={`absolute left-1/2 top-full w-[320px] -translate-x-1/2 origin-top pt-3 transition-[opacity,transform] duration-200 ${
                   openMenu === 'activities'
                     ? 'pointer-events-auto visible scale-100 opacity-100'
@@ -198,8 +323,10 @@ export default function NavBar() {
                     <button
                       key={item.id}
                       type="button"
+                      role="menuitem"
+                      data-menu-item
                       onClick={() => goToSection(item.id)}
-                      className="flex w-full items-start gap-3 rounded-xl p-3 text-left transition-colors hover:bg-amber-50 focus:bg-amber-50 focus:outline-none dark:hover:bg-gray-800 dark:focus:bg-gray-800"
+                      className="flex w-full items-start gap-3 rounded-xl p-3 text-left transition-colors hover:bg-amber-50 focus:bg-amber-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 dark:hover:bg-gray-800 dark:focus:bg-gray-800"
                     >
                       <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-amber-100 to-emerald-100 text-amber-600 dark:from-amber-900/40 dark:to-emerald-900/40 dark:text-amber-400">
                         {item.icon === 'heart' ? (
@@ -233,11 +360,16 @@ export default function NavBar() {
                   setOpenMenu((menu) => (menu === 'cohorts' ? null : menu));
                 }
               }}
+              onKeyDown={(event) =>
+                handleMenuKeyDown(event, cohortsTriggerRef, cohortsPanelRef)
+              }
             >
               <button
+                ref={cohortsTriggerRef}
                 type="button"
                 aria-haspopup="true"
                 aria-expanded={openMenu === 'cohorts'}
+                onKeyDown={(event) => handleTriggerKeyDown(event, 'cohorts', cohortsPanelRef)}
                 onClick={() => setOpenMenu((menu) => (menu === 'cohorts' ? null : 'cohorts'))}
                 className={`${itemBase} ${cohortsActive ? itemActive : itemIdle}`}
               >
@@ -251,6 +383,9 @@ export default function NavBar() {
               </button>
 
               <div
+                ref={cohortsPanelRef}
+                role="menu"
+                aria-label="Khóa"
                 className={`absolute left-1/2 top-full w-[300px] -translate-x-1/2 origin-top pt-3 transition-[opacity,transform] duration-200 ${
                   openMenu === 'cohorts'
                     ? 'pointer-events-auto visible scale-100 opacity-100'
@@ -269,8 +404,10 @@ export default function NavBar() {
                       <button
                         key={cohort.id}
                         type="button"
+                        role="menuitem"
+                        data-menu-item
                         onClick={() => goToSection(cohort.id)}
-                        className="flex w-full items-center gap-3 rounded-xl p-2.5 text-left transition-colors hover:bg-amber-50 focus:bg-amber-50 focus:outline-none dark:hover:bg-gray-800 dark:focus:bg-gray-800"
+                        className="flex w-full items-center gap-3 rounded-xl p-2.5 text-left transition-colors hover:bg-amber-50 focus:bg-amber-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 dark:hover:bg-gray-800 dark:focus:bg-gray-800"
                       >
                         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-amber-400 to-emerald-500 text-xs font-bold text-white shadow-sm">
                           {String(index + 1).padStart(2, '0')}
@@ -309,17 +446,30 @@ export default function NavBar() {
             </Link>
           </nav>
 
-          {/* Nút menu mobile */}
-          <button
-            type="button"
-            onClick={() => setMobileOpen((open) => !open)}
+          {/* Đổi giao diện sáng/tối + nút menu mobile */}
+          <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-pressed={theme === 'dark'}
+              aria-label={theme === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
+              title={theme === 'dark' ? 'Giao diện sáng' : 'Giao diện tối'}
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-gray-200 text-gray-700 transition-colors hover:border-amber-300 hover:text-amber-700 dark:border-gray-700 dark:text-gray-200 dark:hover:border-amber-700 dark:hover:text-amber-300"
+            >
+              {theme === 'dark' ? <SunIcon className="h-5 w-5" /> : <MoonIcon className="h-5 w-5" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen((open) => !open)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
             aria-label={mobileOpen ? 'Đóng menu' : 'Mở menu'}
             className="flex h-10 w-10 items-center justify-center rounded-xl border border-gray-200 text-gray-700 transition-colors hover:border-amber-300 hover:text-amber-700 dark:border-gray-700 dark:text-gray-200 dark:hover:border-amber-700 dark:hover:text-amber-300 lg:hidden"
           >
-            {mobileOpen ? <CloseIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
-          </button>
+              {mobileOpen ? <CloseIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -526,6 +676,23 @@ function PhotoIcon({ className = 'h-4 w-4' }: { className?: string }) {
       <rect x="3" y="4" width="18" height="16" rx="2.5" />
       <circle cx="8.5" cy="9.5" r="1.6" />
       <path strokeLinecap="round" strokeLinejoin="round" d="M4 17l4.7-4.7a1.5 1.5 0 0 1 2.1 0L16 17.5M14.5 15l2.3-2.3a1.5 1.5 0 0 1 2.1 0L21 15" />
+    </svg>
+  );
+}
+
+function SunIcon({ className = 'h-5 w-5' }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4" />
+      <path strokeLinecap="round" d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6l1.4 1.4m10 10l1.4 1.4m0-12.8l-1.4 1.4m-10 10l-1.4 1.4" />
+    </svg>
+  );
+}
+
+function MoonIcon({ className = 'h-5 w-5' }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24" aria-hidden="true">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M20.3 14.6A8.5 8.5 0 019.4 3.7 8.5 8.5 0 1020.3 14.6z" />
     </svg>
   );
 }

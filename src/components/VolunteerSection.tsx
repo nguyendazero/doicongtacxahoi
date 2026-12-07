@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import ImageLightbox from './ImageLightbox';
+import { responsiveImage } from '../utils/image';
 
 interface Activity {
   src: string;
@@ -102,7 +103,7 @@ export default function VolunteerSection() {
               aria-label={`Xem ảnh: ${item.title}`}
             >
               <img
-                src={item.src}
+                {...responsiveImage(item.src, '(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 100vw')}
                 alt={item.alt}
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 loading={index === 0 ? 'eager' : 'lazy'}

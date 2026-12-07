@@ -1,6 +1,7 @@
 import { type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { cohorts, groupInfo } from '../data/groupData';
+import { responsiveImage } from '../utils/image';
 
 /** Thông tin liên hệ & sinh hoạt của Đội */
 const contact = {
@@ -18,6 +19,7 @@ const quickLinks = [
   { to: '/#gioi-thieu', label: 'Giới thiệu' },
   { to: '/#hoat-dong-tinh-nguyen', label: 'Hoạt động tình nguyện' },
   { to: '/#hoat-dong-khac', label: 'Hoạt động khác' },
+  { to: '/#dong-thoi-gian', label: 'Hành trình 25 năm' },
   { to: '/thu-vien-anh', label: 'Thư viện ảnh' },
   { to: '/ban-chu-nhiem', label: 'Ban chủ nhiệm' },
 ];
@@ -39,7 +41,7 @@ export default function Footer() {
           <div className="sm:col-span-2 lg:col-span-4">
             <a href="#top" className="flex items-center gap-3">
               <img
-                src="/doicongtacxahoi/logodoi.jpg"
+                {...responsiveImage('/doicongtacxahoi/logodoi.jpg', '56px')}
                 alt="Logo Đội Công tác Xã hội"
                 className="h-14 w-14 rounded-full object-cover ring-2 ring-white shadow-md dark:ring-gray-800"
                 loading="lazy"

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import ImageLightbox from './ImageLightbox';
+import { responsiveImage } from '../utils/image';
 
 interface OtherActivity {
   src: string;
@@ -120,7 +121,7 @@ export default function OtherActivitiesSection() {
 
               <div className="relative aspect-[4/3] overflow-hidden bg-gray-100">
                 <img
-                  src={item.src}
+                  {...responsiveImage(item.src, '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw')}
                   alt={item.alt}
                   className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105"
                   loading={index < 3 ? 'eager' : 'lazy'}
