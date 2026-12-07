@@ -6,6 +6,7 @@ import GroupIntroduction from './components/GroupIntroduction';
 import VolunteerSection from './components/VolunteerSection';
 import OtherActivitiesSection from './components/OtherActivitiesSection';
 import TimelineSection from './components/TimelineSection';
+import WishWallSection from './components/WishWallSection';
 import CohortSection from './components/CohortSection';
 import Footer from './components/Footer';
 import ExecutiveBoardPage from './pages/ExecutiveBoardPage';
@@ -48,6 +49,7 @@ function App() {
               <>
                 <Header />
                 <GroupIntroduction />
+                <WishWallSection />
                 <VolunteerSection />
                 <OtherActivitiesSection />
                 <TimelineSection />

@@ -20,6 +20,7 @@ const quickLinks = [
   { to: '/#hoat-dong-tinh-nguyen', label: 'Hoạt động tình nguyện' },
   { to: '/#hoat-dong-khac', label: 'Hoạt động khác' },
   { to: '/#dong-thoi-gian', label: 'Hành trình 25 năm' },
+  { to: '/#loi-chuc', label: 'Gửi lời chúc' },
   { to: '/thu-vien-anh', label: 'Thư viện ảnh' },
   { to: '/ban-chu-nhiem', label: 'Ban chủ nhiệm' },
 ];
