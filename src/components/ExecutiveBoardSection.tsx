@@ -9,20 +9,20 @@ export default function ExecutiveBoardSection({ members }: ExecutiveBoardSection
   return (
     <section
       id="ban-chu-nhiem"
-      className="py-16 sm:py-24 lg:py-32 px-4 sm:px-6 lg:px-8 bg-white dark:bg-gray-950"
+      className="relative py-16 sm:py-24 lg:py-32 px-4 sm:px-6 lg:px-8 bg-white dark:bg-gray-950"
       aria-labelledby="ban-chu-nhiem-title"
     >
       {/* Background decoration */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-64 bg-gradient-to-b from-amber-50 dark:from-amber-900/20 opacity-50" />
-        <div className="absolute top-0 right-0 w-72 h-72 bg-amber-100/10 dark:amber-900/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 left-0 w-72 h-72 bg-emerald-100/10 dark:emerald-900/10 rounded-full blur-3xl" />
+        <div className="absolute top-0 right-0 w-72 h-72 bg-amber-100/10 dark:bg-amber-900/10 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 left-0 w-72 h-72 bg-emerald-100/10 dark:bg-emerald-900/10 rounded-full blur-3xl" />
       </div>
 
       <div className="relative z-10 max-w-6xl mx-auto">
         {/* Section header */}
         <div className="text-center mb-12 lg:mb-16">
-          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold amber-600 bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-lg mb-4">
+          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-lg shadow-amber-500/25 mb-4">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-current opacity-75" aria-hidden="true" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-current" aria-hidden="true" />
@@ -41,9 +41,9 @@ export default function ExecutiveBoardSection({ members }: ExecutiveBoardSection
 
           {/* Divider */}
           <div className="mt-8 flex items-center justify-center gap-4">
-            <div className="w-16 h-px bg-gradient-to-r transparent amber-500 transparent" aria-hidden="true" />
-            <div className="w-3 h-3 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 shadow-[0_0_10px_theme(colors.amber.500)]" aria-hidden="true" />
-            <div className="w-16 h-px bg-gradient-to-r transparent amber-500 transparent" aria-hidden="true" />
+            <div className="w-16 h-px bg-gradient-to-r from-transparent to-amber-500" aria-hidden="true" />
+            <div className="w-3 h-3 rounded-full bg-gradient-to-r from-amber-400 to-amber-600 shadow-[0_0_12px_rgba(245,158,11,0.5)]" aria-hidden="true" />
+            <div className="w-16 h-px bg-gradient-to-l from-transparent to-amber-500" aria-hidden="true" />
           </div>
         </div>
 
