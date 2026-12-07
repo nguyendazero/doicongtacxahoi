@@ -17,6 +17,7 @@ const quickLinks = [
   { href: '#gioi-thieu', label: 'Giới thiệu' },
   { href: '#hoat-dong-tinh-nguyen', label: 'Hoạt động tình nguyện' },
   { href: '#hoat-dong-khac', label: 'Hoạt động khác' },
+  { href: '#thu-vien-anh', label: 'Thư viện ảnh' },
   { href: '/ban-chu-nhiem', label: 'Ban chủ nhiệm' },
 ];
 

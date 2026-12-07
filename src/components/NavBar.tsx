@@ -31,6 +31,7 @@ const sectionIds = [
   'hoat-dong-tinh-nguyen',
   'hoat-dong-khac',
   ...cohorts.map((cohort) => cohort.id),
+  'thu-vien-anh',
 ];
 
 /** Header - Thanh điều hướng cố định với dropdown cho Hoạt động và Khóa */
@@ -108,6 +109,7 @@ export default function NavBar() {
   const introActive = activeId === 'gioi-thieu';
   const activitiesActive = activeId.startsWith('hoat-dong');
   const cohortsActive = activeId.startsWith('khoa-');
+  const galleryActive = activeId === 'thu-vien-anh';
 
   const itemBase =
     'relative flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition-colors';
@@ -301,6 +303,15 @@ export default function NavBar() {
               Ban chủ nhiệm
               {isBoard && <ActiveBar />}
             </Link>
+
+            <button
+              type="button"
+              onClick={() => goToSection('thu-vien-anh')}
+              className={`${itemBase} ${galleryActive ? itemActive : itemIdle}`}
+            >
+              Thư viện ảnh
+              {galleryActive && <ActiveBar />}
+            </button>
           </nav>
 
           {/* Nút menu mobile */}
@@ -387,6 +398,18 @@ export default function NavBar() {
             Ban chủ nhiệm
             <ArrowIcon className="ml-auto h-4 w-4 opacity-50" />
           </Link>
+
+          <button
+            type="button"
+            onClick={() => goToSection('thu-vien-anh')}
+            className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-gray-800 transition-colors hover:bg-amber-50 dark:text-gray-100 dark:hover:bg-gray-800"
+          >
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-violet-100 text-violet-600 dark:bg-violet-900/40 dark:text-violet-300">
+              <PhotoIcon className="h-4 w-4" />
+            </span>
+            Thư viện ảnh
+            <ArrowIcon className="ml-auto h-4 w-4 opacity-50" />
+          </button>
         </nav>
       </div>
     </header>
@@ -499,6 +522,16 @@ function UsersIcon({ className = 'h-4 w-4' }: { className?: string }) {
       <path strokeLinecap="round" strokeLinejoin="round" d="M16 17v1a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-1" />
       <circle cx="9.5" cy="7" r="3.2" />
       <path strokeLinecap="round" strokeLinejoin="round" d="M17 3.5a3.2 3.2 0 0 1 0 6.2M21 17v1a4 4 0 0 1-3 3.87" />
+    </svg>
+  );
+}
+
+function PhotoIcon({ className = 'h-4 w-4' }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="4" width="18" height="16" rx="2.5" />
+      <circle cx="8.5" cy="9.5" r="1.6" />
+      <path strokeLinecap="round" strokeLinejoin="round" d="M4 17l4.7-4.7a1.5 1.5 0 0 1 2.1 0L16 17.5M14.5 15l2.3-2.3a1.5 1.5 0 0 1 2.1 0L21 15" />
     </svg>
   );
 }
