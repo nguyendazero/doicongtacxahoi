@@ -21,6 +21,29 @@ const cohortGradient = (cohort: number) =>
 
 const cohortLabel = (cohort: number) => `Khóa ${cohort}`;
 
+/**
+ * Bộ chủ đề trang trí cho từng ô lời chúc — xoay vòng để các ô xen kẽ
+ * màu sắc, icon cute khác nhau, sinh động và không bị đơn điệu.
+ */
+interface WishCardTheme {
+  border: string;
+  bg: string;
+  accentBg: string;
+  rotate: string;
+  icon: string;
+}
+
+const wishCardThemes: WishCardTheme[] = [
+  { border: 'border-sky-200 dark:border-sky-800/70', bg: 'bg-gradient-to-br from-white to-sky-50/70 dark:from-gray-900 dark:to-sky-950/30', accentBg: 'from-sky-400 to-blue-500', rotate: '-rotate-6', icon: 'star' },
+  { border: 'border-rose-200 dark:border-rose-800/70', bg: 'bg-gradient-to-br from-white to-rose-50/70 dark:from-gray-900 dark:to-rose-950/30', accentBg: 'from-rose-400 to-pink-500', rotate: 'rotate-6', icon: 'heart' },
+  { border: 'border-emerald-200 dark:border-emerald-800/70', bg: 'bg-gradient-to-br from-white to-emerald-50/70 dark:from-gray-900 dark:to-emerald-950/30', accentBg: 'from-emerald-400 to-teal-500', rotate: '-rotate-3', icon: 'flower' },
+  { border: 'border-amber-200 dark:border-amber-800/70', bg: 'bg-gradient-to-br from-white to-amber-50/70 dark:from-gray-900 dark:to-amber-950/30', accentBg: 'from-amber-400 to-orange-500', rotate: 'rotate-3', icon: 'sun' },
+  { border: 'border-violet-200 dark:border-violet-800/70', bg: 'bg-gradient-to-br from-white to-violet-50/70 dark:from-gray-900 dark:to-violet-950/30', accentBg: 'from-violet-400 to-purple-500', rotate: '-rotate-6', icon: 'sparkle' },
+  { border: 'border-cyan-200 dark:border-cyan-800/70', bg: 'bg-gradient-to-br from-white to-cyan-50/70 dark:from-gray-900 dark:to-cyan-950/30', accentBg: 'from-cyan-400 to-sky-500', rotate: 'rotate-6', icon: 'ribbon' },
+  { border: 'border-fuchsia-200 dark:border-fuchsia-800/70', bg: 'bg-gradient-to-br from-white to-fuchsia-50/70 dark:from-gray-900 dark:to-fuchsia-950/30', accentBg: 'from-fuchsia-400 to-pink-500', rotate: '-rotate-3', icon: 'smile' },
+  { border: 'border-lime-200 dark:border-lime-800/70', bg: 'bg-gradient-to-br from-white to-lime-50/70 dark:from-gray-900 dark:to-lime-950/30', accentBg: 'from-lime-400 to-emerald-500', rotate: 'rotate-3', icon: 'cloud' },
+];
+
 const hasSheet = Boolean(wishWallConfig.csvUrl);
 
 /**
@@ -201,18 +224,45 @@ export default function WishWallSection() {
 
         {status === 'ready' && shown.length > 0 && (
           <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
-            {shown.map((wish) => {
+            {shown.map((wish, index) => {
               const isLong = wish.message.length > 260;
               const isExpanded = expanded.includes(wish.id);
+              const theme = wishCardThemes[index % wishCardThemes.length]!;
 
               return (
                 <article
                   key={wish.id}
-                  className="mb-4 break-inside-avoid rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition-shadow duration-300 hover:shadow-lg dark:border-gray-800 dark:bg-gray-900"
+                  className={`relative mb-4 break-inside-avoid overflow-hidden rounded-2xl border-2 p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg ${theme.border} ${theme.bg}`}
                 >
+                  {/* Huy hiệu cute ở góc trên phải */}
+                  <span
+                    className={`pointer-events-none absolute -right-2 -top-2 flex h-11 w-11 items-center justify-center rounded-full border-2 border-white bg-gradient-to-br text-white shadow-md ${theme.accentBg} ${theme.rotate}`}
+                    aria-hidden="true"
+                  >
+                    {(() => {
+                      const Icon =
+                        theme.icon === 'star'
+                          ? StarIcon
+                          : theme.icon === 'heart'
+                            ? HeartIcon
+                            : theme.icon === 'flower'
+                              ? FlowerIcon
+                              : theme.icon === 'sun'
+                                ? SunIcon
+                                : theme.icon === 'sparkle'
+                                  ? SparkleIcon
+                                  : theme.icon === 'ribbon'
+                                    ? RibbonIcon
+                                    : theme.icon === 'smile'
+                                      ? SmileIcon
+                                      : CloudIcon;
+                      return <Icon className="h-5 w-5" />;
+                    })()}
+                  </span>
+
                   <div className="flex items-center gap-3">
                     <span
-                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-xs font-bold text-white ${
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-xs font-bold text-white shadow-sm ${
                         wish.cohort ? cohortGradient(wish.cohort) : NO_COHORT_GRADIENT
                       }`}
                       aria-hidden="true"
@@ -313,6 +363,74 @@ function PenIcon({ className = 'h-4 w-4' }: { className?: string }) {
     <svg className={className} fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24" aria-hidden="true">
       <path strokeLinecap="round" strokeLinejoin="round" d="M4 20h4l10-10a2.8 2.8 0 10-4-4L4 16v4z" />
       <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6.5l4 4" />
+    </svg>
+  );
+}
+
+/* ---------- Cute icons cho ô lời chúc ---------- */
+
+function StarIcon({ className = 'h-5 w-5' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.5l7.1-.6L12 2z" />
+    </svg>
+  );
+}
+
+function HeartIcon({ className = 'h-5 w-5' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 21s-7.5-4.6-9.5-9.4C1.1 8.4 3 5 6.4 5c2.1 0 3.6 1.2 4.6 2.8.9-1.6 2.5-2.8 4.6-2.8 3.4 0 5.3 3.4 3.9 6.6C19.5 16.4 12 21 12 21z" />
+    </svg>
+  );
+}
+
+function FlowerIcon({ className = 'h-5 w-5' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 10a2 2 0 100 4 2 2 0 000-4zm0-8a3 3 0 013 3 3 3 0 01-3 3 3 3 0 01-3-3 3 3 0 013-3zm0 14a3 3 0 013 3 3 3 0 01-3 3 3 3 0 01-3-3 3 3 0 013-3zM4 12a3 3 0 013-3 3 3 0 013 3 3 3 0 01-3 3 3 3 0 01-3-3zm10 0a3 3 0 013-3 3 3 0 013 3 3 3 0 01-3 3 3 3 0 01-3-3z" />
+    </svg>
+  );
+}
+
+function SunIcon({ className = 'h-5 w-5' }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4" />
+      <path strokeLinecap="round" d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+    </svg>
+  );
+}
+
+function SparkleIcon({ className = 'h-5 w-5' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 0l2.5 9.5L24 12l-9.5 2.5L12 24l-2.5-9.5L0 12l9.5-2.5L12 0z" />
+    </svg>
+  );
+}
+
+function RibbonIcon({ className = 'h-5 w-5' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2l3 6 6 1-4.5 4.5 1 6.5L12 17l-5.5 3 1-6.5L3 9l6-1 3-6z" />
+    </svg>
+  );
+}
+
+function SmileIcon({ className = 'h-5 w-5' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path strokeLinecap="round" d="M8.5 10h.01M15.5 10h.01M8 14.5c1.2 1.8 3 2.5 4 2.5s2.8-.7 4-2.5" />
+    </svg>
+  );
+}
+
+function CloudIcon({ className = 'h-5 w-5' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M6 19a4 4 0 01-.8-7.9A6 6 0 0118 12a4 4 0 01-1 7.9H6z" />
     </svg>
   );
 }
