@@ -80,17 +80,16 @@ export default function CohortSection({ cohort }: CohortSectionProps) {
       <div className="relative z-10 max-w-6xl mx-auto">
         {/* Cohort header */}
         <div className="text-center mb-12 lg:mb-16">
-          <span className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold bg-gradient-to-r ${colors.badge} text-white shadow-lg mb-4`}>
+          <span
+            id={`${cohort.id}-title`}
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold bg-gradient-to-r ${colors.badge} text-white shadow-lg mb-4`}
+          >
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-current opacity-75" aria-hidden="true" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-current" aria-hidden="true" />
             </span>
             {cohort.name}
           </span>
-
-          <h2 id={`${cohort.id}-title`} className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-            {cohort.year}
-          </h2>
 
           <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed">
             {cohort.description}
@@ -110,7 +109,7 @@ export default function CohortSection({ cohort }: CohortSectionProps) {
           role="list"
           aria-label={`Danh sách thành viên ${cohort.name}`}
         >
-          {cohort.members.map((member, index) => (
+          {cohort.members.slice(0, 4).map((member, index) => (
             <MemberCard
               key={member.id}
               member={member}

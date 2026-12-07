@@ -24,7 +24,6 @@ export interface ExecutiveMember {
 export interface Cohort {
   id: string;
   name: string;            // Tên khóa (VD: "Khóa 1 - Năm 2000")
-  year: string;            // Năm khóa
   description: string;     // Mô tả ngắn về khóa
   color: string;           // Màu theme cho khóa (Tailwind color class)
   members: Member[];
@@ -61,7 +60,6 @@ export const cohorts: Cohort[] = [
   {
     id: 'khoa-1',
     name: 'Khóa 1 - Khởi đầu',
-    year: '2000 - 2004',
     description: 'Những người đặt nền móng, bắt đầu hành trình với lòng nhiệt huyết và ý chí sắt.',
     color: 'amber',
     members: [
@@ -76,7 +74,6 @@ export const cohorts: Cohort[] = [
   {
     id: 'khoa-2',
     name: 'Khóa 2 - Vươn xa',
-    year: '2004 - 2008',
     description: 'Kế thừa và phát triển, mở rộng phạm vi hoạt động đến nhiều nơi hơn.',
     color: 'emerald',
     members: [
@@ -92,7 +89,6 @@ export const cohorts: Cohort[] = [
   {
     id: 'khoa-3',
     name: 'Khóa 3 - Đổi mới',
-    year: '2008 - 2012',
     description: 'Đổi mới tư duy, áp dụng công nghệ, lan tỏa giá trị nhân văn rộng hơn.',
     color: 'blue',
     members: [
@@ -107,7 +103,6 @@ export const cohorts: Cohort[] = [
   {
     id: 'khoa-4',
     name: 'Khóa 4 - Mở rộng',
-    year: '2012 - 2016',
     description: 'Mở rộng mạng lưới, kết nối nhiều cộng đồng, lan tỏa thiện nguyện xa hơn.',
     color: 'violet',
     members: [
@@ -124,7 +119,6 @@ export const cohorts: Cohort[] = [
   {
     id: 'khoa-5',
     name: 'Khóa 5 - Thương nối',
-    year: '2016 - 2020',
     description: 'Thế hệ trẻ tiếp nối, mang hơi thở mới, công nghệ mới, trái tim vẫn nóng như ngày nào.',
     color: 'rose',
     members: [

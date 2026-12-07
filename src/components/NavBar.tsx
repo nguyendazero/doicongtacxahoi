@@ -263,9 +263,7 @@ export default function NavBar() {
                     aria-hidden="true"
                   />
                   {cohorts.map((cohort, index) => {
-                    const subtitle = cohort.name.includes(' - ')
-                      ? cohort.name.split(' - ').slice(1).join(' - ')
-                      : cohort.year;
+                    const subtitle = cohort.name.split(' - ').slice(1).join(' - ');
 
                     return (
                       <button
@@ -284,9 +282,6 @@ export default function NavBar() {
                           <span className="block truncate text-xs text-gray-500 dark:text-gray-400">
                             {subtitle}
                           </span>
-                        </span>
-                        <span className="shrink-0 rounded-full bg-gray-100 px-2 py-0.5 text-[10px] font-semibold text-gray-600 dark:bg-gray-800 dark:text-gray-300">
-                          {cohort.year}
                         </span>
                       </button>
                     );
@@ -382,7 +377,6 @@ export default function NavBar() {
                 className="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-gray-600 transition-colors hover:bg-amber-50 hover:text-amber-700 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-amber-300"
               >
                 <span>Khóa {index + 1}</span>
-                <span className="text-xs text-gray-400 dark:text-gray-500">{cohort.year}</span>
               </button>
             ))}
           </MobileGroup>
