@@ -44,6 +44,70 @@
         }
       })();
     </script>
+    <script>
+      // Sau mỗi lần deploy, HTML cũ trong cache vẫn trỏ tới bundle hash cũ đã bị GitHub Pages xoá
+      // → JS/CSS 404 → trang trắng. Script này phát hiện lỗi tải chính bundle đó và tự tải lại
+      // ĐÚNG MỘT LẦN với query mới, để lấy HTML + bundle khớp nhau. Có chốt chống lặp vô hạn.
+      (function () {
+        var KEY = 'bundle-reload-at';
+        var COOLDOWN = 60000; // ms: tối đa 1 lần reload/phút
+
+        function lastReloadAt() {
+          try {
+            return Number(sessionStorage.getItem(KEY) || 0);
+          } catch (e) {
+            return 0;
+          }
+        }
+
+        function reloadOnce() {
+          var now = Date.now();
+          if (now - lastReloadAt() < COOLDOWN) return; // đã thử rồi, không lặp
+          try {
+            sessionStorage.setItem(KEY, String(now));
+          } catch (e) {
+            /* sessionStorage bị chặn: vẫn reload nhưng không có chốt chống lặp */
+          }
+          var url = new URL(window.location.href);
+          url.search = '?v=' + now; // query mới buộc lấy HTML mới thay vì bản cache
+          window.location.replace(url.toString());
+        }
+
+        // 1) Bắt lỗi tải chính script/CSS của bản build (chỉ khớp /assets/index-<hash>.js|css)
+        window.addEventListener(
+          'error',
+          function (event) {
+            var el = event.target;
+            if (!el || el === window || !el.tagName) return;
+            var src =
+              el.tagName === 'SCRIPT'
+                ? el.src
+                : el.tagName === 'LINK'
+                  ? el.href
+                  : '';
+            if (!src) return;
+            var path;
+            try {
+              path = new URL(src, window.location.href).pathname;
+            } catch (e) {
+              return;
+            }
+            if (/\/assets\/index-[^/]+\.(js|css)$/.test(path)) reloadOnce();
+          },
+          true,
+        );
+
+        // 2) Bundle chết trước khi kịp bắn lỗi: nếu sau 6s React chưa mount thì reload
+        //    (chỉ chạy với bản production, nhận biết qua script module trỏ /assets/)
+        window.addEventListener('load', function () {
+          if (!document.querySelector('script[type="module"][src*="/assets/"][src$=".js"]')) return;
+          setTimeout(function () {
+            var root = document.getElementById('root');
+            if (root && root.childElementCount === 0) reloadOnce();
+          }, 6000);
+        });
+      })();
+    </script>
     <meta name="theme-color" content="#fffbeb" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#030712" media="(prefers-color-scheme: dark)" />
     <meta
