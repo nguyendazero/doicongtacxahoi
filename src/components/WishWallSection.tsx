@@ -90,7 +90,22 @@ export default function WishWallSection() {
   const [wishes, setWishes] = useState<Wish[]>(
     hasSheet || !import.meta.env.DEV ? [] : sampleWishes
   );
-  const [expanded, setExpanded] = useState<string[]>([]);
+  const [openWish, setOpenWish] = useState<Wish | null>(null);
+
+  /** Đóng hộp thoại bằng phím Esc */
+  useEffect(() => {
+    if (!openWish) return;
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpenWish(null);
+    };
+    document.addEventListener('keydown', handleKey);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', handleKey);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [openWish]);
 
   /** Bộ lọc khóa và số trang đọc thẳng từ URL (?khoa=3&trang=2) để chia sẻ được */
   const { cohortFilter, requestedPage } = useMemo(() => {
@@ -196,12 +211,6 @@ export default function WishWallSection() {
     navigate({ search: search ? `?${search}` : '', hash: location.hash }, { replace: true });
   }, [status, requestedPage, page, location.search, location.hash, navigate]);
 
-  const toggleExpanded = (id: string) => {
-    setExpanded((current) =>
-      current.includes(id) ? current.filter((item) => item !== id) : [...current, id]
-    );
-  };
-
   return (
     <section
       id="loi-chuc"
@@ -282,11 +291,11 @@ export default function WishWallSection() {
 
         {/* Nội dung */}
         {status === 'loading' && (
-          <div className="columns-1 gap-4 sm:columns-2 lg:columns-3" aria-hidden="true">
-            {[0, 1, 2].map((item) => (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
+            {[0, 1, 2, 3, 4, 5].map((item) => (
               <div
                 key={item}
-                className="mb-4 h-40 break-inside-avoid animate-pulse rounded-2xl border border-gray-200 bg-white/70 dark:border-gray-800 dark:bg-gray-900/70"
+                className="h-40 animate-pulse rounded-2xl border border-gray-200 bg-white/70 dark:border-gray-800 dark:bg-gray-900/70"
               />
             ))}
           </div>
@@ -316,7 +325,7 @@ export default function WishWallSection() {
               <button
                 type="button"
                 onClick={() => selectCohort('all')}
-                className="mt-4 rounded-full border border-gray-200 bg-white px-5 py-2 text-xs font-semibold text-gray-700 transition-colors hover:border-amber-300 hover:text-amber-700 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:border-amber-700 dark:hover:text-amber-300"
+                className="mt-4 rounded-full border border-gray-200 bg-white px-5 py-2 text-xs font-semibold text-gray-700 transition-colors hover:border-emerald-300 hover:text-emerald-700 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:border-emerald-700 dark:hover:text-emerald-300"
               >
                 Xem tất cả lời chúc
               </button>
@@ -325,17 +334,16 @@ export default function WishWallSection() {
         )}
 
         {status === 'ready' && shown.length > 0 && (
-          <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {shown.map((wish, index) => {
-              const isLong = wish.message.length > 260;
-              const isExpanded = expanded.includes(wish.id);
+              const isLong = wish.message.length > 200;
               const theme = wishCardThemes[index % wishCardThemes.length]!;
               const stickers = stickerSets[index % stickerSets.length]!;
 
               return (
                 <article
                   key={wish.id}
-                  className={`relative mb-4 break-inside-avoid overflow-hidden rounded-2xl border-2 p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg ${theme.border} ${theme.bg}`}
+                  className={`relative flex h-full flex-col overflow-hidden rounded-2xl border-2 p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg ${theme.border} ${theme.bg}`}
                 >
                   {/* Hoa văn chấm bi nền */}
                   <div
@@ -415,7 +423,7 @@ export default function WishWallSection() {
 
                   <p
                     className={`mt-3 whitespace-pre-line text-sm leading-relaxed text-gray-600 dark:text-gray-300 ${
-                      isLong && !isExpanded ? 'line-clamp-6' : ''
+                      isLong ? 'line-clamp-5' : ''
                     }`}
                   >
                     {wish.message}
@@ -424,11 +432,13 @@ export default function WishWallSection() {
                   {isLong && (
                     <button
                       type="button"
-                      onClick={() => toggleExpanded(wish.id)}
-                      aria-expanded={isExpanded}
-                      className="mt-2 text-xs font-semibold text-amber-700 transition-colors hover:text-amber-800 dark:text-amber-300 dark:hover:text-amber-200"
+                      onClick={() => setOpenWish(wish)}
+                      className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200 transition-colors hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:ring-emerald-800 dark:hover:bg-emerald-900/60"
                     >
-                      {isExpanded ? 'Thu gọn' : 'Đọc tiếp'}
+                      Đọc đầy đủ
+                      <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                      </svg>
                     </button>
                   )}
                 </article>
@@ -438,17 +448,24 @@ export default function WishWallSection() {
         )}
 
         {status === 'ready' && totalPages > 1 && (
-          <nav aria-label="Phân trang lời chúc" className="mt-10 flex flex-col items-center gap-3">
-            <p className="text-xs font-medium text-gray-500 dark:text-gray-400">
-              Trang {page} / {totalPages} · {filtered.length} lời chúc
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-1.5">
+          <nav
+            aria-label="Phân trang lời chúc"
+            className="mt-10 flex flex-col items-center gap-4"
+          >
+            <span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-4 py-1.5 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:ring-emerald-800">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+              Trang {page} / {totalPages}
+              <span className="text-emerald-500/70">·</span>
+              {filtered.length} lời chúc
+            </span>
+
+            <div className="flex flex-wrap items-center justify-center gap-1.5 rounded-full bg-white/70 p-1.5 shadow-sm ring-1 ring-emerald-100 backdrop-blur dark:bg-gray-900/70 dark:ring-emerald-900/40">
               <button
                 type="button"
                 onClick={() => goToPage(page - 1)}
                 disabled={page === 1}
                 aria-label="Trang trước"
-                className={pagerButtonClass}
+                className="flex h-10 w-10 items-center justify-center rounded-full text-emerald-700 transition-all hover:bg-emerald-100 hover:text-emerald-800 disabled:cursor-not-allowed disabled:opacity-40 dark:text-emerald-300 dark:hover:bg-emerald-900/50"
               >
                 <ChevronIcon direction="left" />
               </button>
@@ -457,7 +474,7 @@ export default function WishWallSection() {
                 item === 'gap' ? (
                   <span
                     key={`gap-${index}`}
-                    className="px-1 text-sm text-gray-400 dark:text-gray-500"
+                    className="px-1 text-sm font-semibold text-emerald-400 dark:text-emerald-600"
                     aria-hidden="true"
                   >
                     …
@@ -469,10 +486,10 @@ export default function WishWallSection() {
                     onClick={() => goToPage(item)}
                     aria-label={`Trang ${item}`}
                     aria-current={item === page ? 'page' : undefined}
-                    className={`h-9 min-w-9 rounded-full px-3 text-sm font-semibold transition-colors ${
+                    className={`flex h-10 min-w-10 items-center justify-center rounded-full px-3 text-sm font-semibold transition-all ${
                       item === page
-                        ? 'bg-amber-600 text-white shadow-sm'
-                        : 'border border-gray-200 bg-white text-gray-700 hover:border-amber-300 hover:text-amber-700 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:border-amber-700 dark:hover:text-amber-300'
+                        ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md shadow-emerald-500/30 scale-105'
+                        : 'text-emerald-700 hover:bg-emerald-50 dark:text-emerald-300 dark:hover:bg-emerald-900/40'
                     }`}
                   >
                     {item}
@@ -485,13 +502,73 @@ export default function WishWallSection() {
                 onClick={() => goToPage(page + 1)}
                 disabled={page === totalPages}
                 aria-label="Trang sau"
-                className={pagerButtonClass}
+                className="flex h-10 w-10 items-center justify-center rounded-full text-emerald-700 transition-all hover:bg-emerald-100 hover:text-emerald-800 disabled:cursor-not-allowed disabled:opacity-40 dark:text-emerald-300 dark:hover:bg-emerald-900/50"
               >
                 <ChevronIcon direction="right" />
               </button>
             </div>
           </nav>
         )}
+        {openWish && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="wish-dialog-title"
+          >
+            <button
+              type="button"
+              className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+              onClick={() => setOpenWish(null)}
+              aria-label="Đóng hộp thoại"
+            />
+            <div className="relative z-10 w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-emerald-100 dark:bg-gray-900 dark:ring-emerald-900/40">
+              <div className="flex items-center gap-3 border-b border-emerald-100 bg-gradient-to-r from-emerald-50 to-teal-50 px-5 py-4 dark:border-emerald-900/40 dark:from-emerald-950/40 dark:to-teal-950/40">
+                <span
+                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-xs font-bold text-white shadow-sm ${
+                    openWish.cohort ? cohortGradient(openWish.cohort) : NO_COHORT_GRADIENT
+                  }`}
+                  aria-hidden="true"
+                >
+                  {openWish.initial}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <h3
+                    id="wish-dialog-title"
+                    className="truncate text-sm font-bold text-gray-900 dark:text-white"
+                  >
+                    {openWish.name}
+                  </h3>
+                  <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-gray-500 dark:text-gray-400">
+                    <span>{openWish.cohort ? cohortLabel(openWish.cohort) : 'Cựu thành viên'}</span>
+                    {openWish.date && (
+                      <>
+                        <span className="h-1 w-1 rounded-full bg-gray-300 dark:bg-gray-600" aria-hidden="true" />
+                        <span>{openWish.date}</span>
+                      </>
+                    )}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setOpenWish(null)}
+                  aria-label="Đóng"
+                  className="flex h-9 w-9 items-center justify-center rounded-full text-gray-500 transition-colors hover:bg-emerald-50 hover:text-emerald-700 dark:text-gray-400 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300"
+                >
+                  <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 6l12 12M18 6L6 18" />
+                  </svg>
+                </button>
+              </div>
+              <div className="max-h-[60vh] overflow-y-auto px-5 py-5">
+                <p className="whitespace-pre-line text-sm leading-relaxed text-gray-700 dark:text-gray-200">
+                  {openWish.message}
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+
       </div>
     </section>
   );
@@ -511,8 +588,8 @@ function FilterButton({ active, label, onClick }: FilterButtonProps) {
       aria-pressed={active}
       className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
         active
-          ? 'bg-amber-600 text-white shadow-sm'
-          : 'border border-gray-200 bg-white text-gray-600 hover:border-amber-300 hover:text-amber-700 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 dark:hover:border-amber-700 dark:hover:text-amber-300'
+          ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-sm'
+          : 'border border-gray-200 bg-white text-gray-600 hover:border-emerald-300 hover:text-emerald-700 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 dark:hover:border-emerald-700 dark:hover:text-emerald-300'
       }`}
     >
       {label}
@@ -520,9 +597,6 @@ function FilterButton({ active, label, onClick }: FilterButtonProps) {
   );
 }
 
-/** Nút mũi tên trước/sau của thanh phân trang */
-const pagerButtonClass =
-  'flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 transition-colors hover:border-amber-300 hover:text-amber-700 disabled:cursor-not-allowed disabled:opacity-40 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:border-amber-700 dark:hover:text-amber-300';
 
 /** Danh sách nút số trang: 1 … n-1 n n+1 … cuối (chèn 'gap' cho dấu …) */
 function paginationItems(current: number, total: number): (number | 'gap')[] {
