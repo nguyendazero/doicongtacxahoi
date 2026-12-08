@@ -48,8 +48,7 @@ export const groupInfo: GroupInfo = {
   name: 'Đội Công tác Xã hội',
   tagline: '25 năm Hành trình Yêu thương - Chia sẻ - Kết nối',
   description: `Hai mươi lăm năm qua, Đội Công tác Xã hội đã không ngừng nỗ lực, cống hiến vì cộng đồng.
-  Từ những bước chân đầu tiên đến hôm nay, mỗi thành viên đều là một mảnh ghép quý giá,
-  cùng xây dựng nên một tập thể đoàn kết, nhân ái, trách nhiệm.
+  Từ những bước chân đầu tiên đến hôm nay, mỗi thành viên đều là một mảnh ghép quý giá, cùng xây dựng nên một tập thể đoàn kết, nhân ái, trách nhiệm.
 
   Trang web này là lời tri ân, ghi nhớ những khoảnh khắc đẹp, những người bạn đồng hành
   qua 25 khóa đã và đang gắn bó với đội. Mời bạn cùng duyệt qua hành trình 25 năm đầy cảm xúc!`,

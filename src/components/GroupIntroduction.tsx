@@ -43,7 +43,9 @@ export default function GroupIntroduction() {
             {groupInfo.description.split('\n')[0].trim()}
           </p>
           <p>{groupInfo.description.split('\n')[1]?.trim() || ''}</p>
-          <p>{groupInfo.description.split('\n')[2]?.trim() || ''}</p>
+          {groupInfo.description.split('\n')[2]?.trim() && (
+            <p>{groupInfo.description.split('\n')[2].trim()}</p>
+          )}
         </div>
 
         {/* Key stats */}
