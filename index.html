@@ -4,6 +4,18 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/doicongtacxahoi/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+      CSP: chỉ cho phép tài nguyên same-origin, cộng thêm 3 domain thật sự dùng:
+      docs.google.com (CSV tường lời chúc), www.google.com (iframe bản đồ),
+      forms.gle (nút gửi lời chúc). 'unsafe-inline' cho script vì index.html có
+      2 script inline (chủ đề + khôi phục deep link) và cho style vì React dùng
+      style={{...}}; toàn site không có dangerouslySetInnerHTML.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://docs.google.com; frame-src https://www.google.com https://maps.google.com https://consent.google.com; form-action 'self' https://forms.gle; base-uri 'self'; object-src 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <script>
       // Chủ đề: theo lựa chọn đã lưu, nếu chưa chọn thì theo cài đặt hệ điều hành
       (function () {

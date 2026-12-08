@@ -1,0 +1,32 @@
+version: 2
+
+updates:
+  # Gói npm trong package.json
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "[FIX]"
+      include: "scope"
+    groups:
+      # Gom các bản minor/patch vào 1 PR để đỡ nhiễu; major vẫn tách riêng
+      npm-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+
+  # Các action dùng trong .github/workflows
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "[FIX]"
+      include: "scope"
