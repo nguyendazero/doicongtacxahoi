@@ -97,15 +97,41 @@
           true,
         );
 
-        // 2) Bundle chết trước khi kịp bắn lỗi: nếu sau 6s React chưa mount thì reload
-        //    (chỉ chạy với bản production, nhận biết qua script module trỏ /assets/)
-        window.addEventListener('load', function () {
-          if (!document.querySelector('script[type="module"][src*="/assets/"][src$=".js"]')) return;
-          setTimeout(function () {
-            var root = document.getElementById('root');
-            if (root && root.childElementCount === 0) reloadOnce();
-          }, 6000);
-        });
+        // 2) Tải lại thành công thì bỏ ?v= khỏi URL cho sạch
+        //    (chỉ xoá đúng tham số số do script này thêm, không đụng query khác)
+        function stripReloadParam() {
+          var url = new URL(window.location.href);
+          var v = url.searchParams.get('v');
+          if (!v || !/^\d{10,}$/.test(v)) return;
+          url.searchParams.delete('v');
+          try {
+            window.history.replaceState(null, '', url.toString());
+          } catch (e) {
+            /* trình duyệt chặn replaceState: giữ nguyên URL, không ảnh hưởng trang */
+          }
+        }
+
+        // Chờ React mount xong rồi mới dọn URL (không đặt timeout reload gì ở đây:
+        // mạng chậm có thể mount lâu, đặt hạn giờ sẽ reload oan)
+        function stripWhenMounted() {
+          var root = document.getElementById('root');
+          if (!root) return;
+          if (root.childElementCount > 0) return stripReloadParam();
+          var observer = new MutationObserver(function () {
+            if (root.childElementCount > 0) {
+              observer.disconnect();
+              stripReloadParam();
+            }
+          });
+          observer.observe(root, { childList: true });
+          // chỉ dọn observer nếu app không bao giờ mount — không reload gì thêm
+          window.setTimeout(function () {
+            observer.disconnect();
+          }, 60000);
+        }
+
+        if (document.readyState === 'complete') stripWhenMounted();
+        else window.addEventListener('load', stripWhenMounted);
       })();
     </script>
     <meta name="theme-color" content="#fffbeb" media="(prefers-color-scheme: light)" />
