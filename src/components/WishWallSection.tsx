@@ -336,112 +336,17 @@ export default function WishWallSection() {
         {status === 'ready' && shown.length > 0 && (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {shown.map((wish, index) => {
-              const isLong = wish.message.length > 60;
               const theme = wishCardThemes[index % wishCardThemes.length]!;
               const stickers = stickerSets[index % stickerSets.length]!;
 
               return (
-                <article
+                <WishCard
                   key={wish.id}
-                  className={`relative flex h-full flex-col overflow-hidden rounded-2xl border-2 p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg ${theme.border} ${theme.bg}`}
-                >
-                  {/* Hoa văn chấm bi nền */}
-                  <div
-                    className="pointer-events-none absolute inset-0 opacity-[0.35] dark:opacity-[0.18]"
-                    aria-hidden="true"
-                    style={{
-                      backgroundImage:
-                        'radial-gradient(circle, currentColor 1.2px, transparent 1.4px)',
-                      backgroundSize: '18px 18px',
-                      color: 'rgba(120, 120, 120, 0.55)',
-                    }}
-                  />
-
-                  {/* Sticker emoji nổi xung quanh viền */}
-                  <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-                    {stickers.map((emoji, stickerIndex) => (
-                      <span
-                        key={stickerIndex}
-                        className={`absolute select-none text-base opacity-70 ${stickerPositions[stickerIndex]} ${stickerAnimations[stickerIndex]}`}
-                        style={{ animationDelay: `${stickerIndex * 0.35}s` }}
-                      >
-                        {emoji}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Huy hiệu cute ở góc trên phải */}
-                  <span
-                    className={`pointer-events-none absolute -right-2 -top-2 flex h-11 w-11 items-center justify-center rounded-full border-2 border-white bg-gradient-to-br text-white shadow-md ${theme.accentBg} ${theme.rotate}`}
-                    aria-hidden="true"
-                  >
-                    {(() => {
-                      const Icon =
-                        theme.icon === 'star'
-                          ? StarIcon
-                          : theme.icon === 'heart'
-                            ? HeartIcon
-                            : theme.icon === 'flower'
-                              ? FlowerIcon
-                              : theme.icon === 'sun'
-                                ? SunIcon
-                                : theme.icon === 'sparkle'
-                                  ? SparkleIcon
-                                  : theme.icon === 'ribbon'
-                                    ? RibbonIcon
-                                    : theme.icon === 'smile'
-                                      ? SmileIcon
-                                      : CloudIcon;
-                      return <Icon className="h-5 w-5" />;
-                    })()}
-                  </span>
-
-                  <div className="flex items-center gap-3">
-                    <span
-                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-xs font-bold text-white shadow-sm ${
-                        wish.cohort ? cohortGradient(wish.cohort) : NO_COHORT_GRADIENT
-                      }`}
-                      aria-hidden="true"
-                    >
-                      {wish.initial}
-                    </span>
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-bold text-gray-900 dark:text-white">
-                        {wish.name}
-                      </p>
-                      <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-gray-500 dark:text-gray-400">
-                        <span>{wish.cohort ? cohortLabel(wish.cohort) : 'Cựu thành viên'}</span>
-                        {wish.date && (
-                          <>
-                            <span className="h-1 w-1 rounded-full bg-gray-300 dark:bg-gray-600" aria-hidden="true" />
-                            <span>{wish.date}</span>
-                          </>
-                        )}
-                      </p>
-                    </div>
-                  </div>
-
-                  <p
-                    className={`mt-3 whitespace-pre-line text-sm leading-relaxed text-gray-600 dark:text-gray-300 ${
-                      isLong ? 'line-clamp-5' : ''
-                    }`}
-                  >
-                    {wish.message}
-                  </p>
-
-                  {isLong && (
-                    <button
-                      type="button"
-                      onClick={() => setOpenWish(wish)}
-                      className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200 transition-colors hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:ring-emerald-800 dark:hover:bg-emerald-900/60"
-                    >
-                      Đọc đầy đủ
-                      <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                      </svg>
-                    </button>
-                  )}
-                </article>
+                  wish={wish}
+                  theme={theme}
+                  stickers={stickers}
+                  onOpen={() => setOpenWish(wish)}
+                />
               );
             })}
           </div>
@@ -571,6 +476,132 @@ export default function WishWallSection() {
 
       </div>
     </section>
+  );
+}
+
+interface WishCardProps {
+  wish: Wish;
+  theme: WishCardTheme;
+  stickers: string[];
+  onOpen: () => void;
+}
+
+function WishCard({ wish, theme, stickers, onOpen }: WishCardProps) {
+  const messageRef = useRef<HTMLParagraphElement | null>(null);
+  const [isOverflowing, setIsOverflowing] = useState(false);
+
+  useEffect(() => {
+    const el = messageRef.current;
+    if (!el) return;
+    const check = () => {
+      setIsOverflowing(el.scrollHeight > el.clientHeight + 1);
+    };
+    check();
+    const observer = new ResizeObserver(check);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [wish.message]);
+
+  return (
+    <article
+      className={`relative flex h-full flex-col overflow-hidden rounded-2xl border-2 p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg ${theme.border} ${theme.bg}`}
+    >
+      {/* Hoa văn chấm bi nền */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.35] dark:opacity-[0.18]"
+        aria-hidden="true"
+        style={{
+          backgroundImage:
+            'radial-gradient(circle, currentColor 1.2px, transparent 1.4px)',
+          backgroundSize: '18px 18px',
+          color: 'rgba(120, 120, 120, 0.55)',
+        }}
+      />
+
+      {/* Sticker emoji nổi xung quanh viền */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        {stickers.map((emoji, stickerIndex) => (
+          <span
+            key={stickerIndex}
+            className={`absolute select-none text-base opacity-70 ${stickerPositions[stickerIndex]} ${stickerAnimations[stickerIndex]}`}
+            style={{ animationDelay: `${stickerIndex * 0.35}s` }}
+          >
+            {emoji}
+          </span>
+        ))}
+      </div>
+
+      {/* Huy hiệu cute ở góc trên phải */}
+      <span
+        className={`pointer-events-none absolute -right-2 -top-2 flex h-11 w-11 items-center justify-center rounded-full border-2 border-white bg-gradient-to-br text-white shadow-md ${theme.accentBg} ${theme.rotate}`}
+        aria-hidden="true"
+      >
+        {(() => {
+          const Icon =
+            theme.icon === 'star'
+              ? StarIcon
+              : theme.icon === 'heart'
+                ? HeartIcon
+                : theme.icon === 'flower'
+                  ? FlowerIcon
+                  : theme.icon === 'sun'
+                    ? SunIcon
+                    : theme.icon === 'sparkle'
+                      ? SparkleIcon
+                      : theme.icon === 'ribbon'
+                        ? RibbonIcon
+                        : theme.icon === 'smile'
+                          ? SmileIcon
+                          : CloudIcon;
+          return <Icon className="h-5 w-5" />;
+        })()}
+      </span>
+
+      <div className="flex items-center gap-3">
+        <span
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-xs font-bold text-white shadow-sm ${
+            wish.cohort ? cohortGradient(wish.cohort) : NO_COHORT_GRADIENT
+          }`}
+          aria-hidden="true"
+        >
+          {wish.initial}
+        </span>
+        <div className="min-w-0">
+          <p className="truncate text-sm font-bold text-gray-900 dark:text-white">
+            {wish.name}
+          </p>
+          <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-gray-500 dark:text-gray-400">
+            <span>{wish.cohort ? cohortLabel(wish.cohort) : 'Cựu thành viên'}</span>
+            {wish.date && (
+              <>
+                <span className="h-1 w-1 rounded-full bg-gray-300 dark:bg-gray-600" aria-hidden="true" />
+                <span>{wish.date}</span>
+              </>
+            )}
+          </p>
+        </div>
+      </div>
+
+      <p
+        ref={messageRef}
+        className="mt-3 line-clamp-2 whitespace-pre-line text-sm leading-relaxed text-gray-600 dark:text-gray-300"
+      >
+        {wish.message}
+      </p>
+
+      {isOverflowing && (
+        <button
+          type="button"
+          onClick={onOpen}
+          className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200 transition-colors hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:ring-emerald-800 dark:hover:bg-emerald-900/60"
+        >
+          Đọc đầy đủ
+          <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      )}
+    </article>
   );
 }
 
