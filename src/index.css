@@ -9,7 +9,8 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  /* Navbar cố định cao 65px: chừa 5.5rem (88px) để tiêu đề section không bị che khi nhảy tới #id */
+  scroll-padding-top: 5.5rem;
   /* Thanh cuộn / control mặc định đúng tông ở cả 2 chế độ */
   color-scheme: light;
 }
