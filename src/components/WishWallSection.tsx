@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { sampleWishes, wishWallConfig, type Wish } from '../data/wishWall';
 import { parseWishes } from '../utils/wishCsv';
 
@@ -72,6 +73,7 @@ const stickerAnimations = [
 ];
 
 const hasSheet = Boolean(wishWallConfig.csvUrl);
+const PAGE_SIZE = wishWallConfig.pageSize;
 
 /**
  * WishWallSection - Tường lời chúc 25 năm.
@@ -79,14 +81,31 @@ const hasSheet = Boolean(wishWallConfig.csvUrl);
  * (không backend). Xem hướng dẫn cấu hình ở src/data/wishWall.ts.
  */
 export default function WishWallSection() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const sectionRef = useRef<HTMLElement | null>(null);
+
   // Chưa cấu hình Sheet: xem trước bằng dữ liệu mẫu khi chạy dev, production để trống
   const [status, setStatus] = useState<Status>(hasSheet ? 'loading' : 'ready');
   const [wishes, setWishes] = useState<Wish[]>(
     hasSheet || !import.meta.env.DEV ? [] : sampleWishes
   );
-  const [cohortFilter, setCohortFilter] = useState<number | 'all'>('all');
-  const [visibleCount, setVisibleCount] = useState<number>(wishWallConfig.initialCount);
   const [expanded, setExpanded] = useState<string[]>([]);
+
+  /** Bộ lọc khóa và số trang đọc thẳng từ URL (?khoa=3&trang=2) để chia sẻ được */
+  const { cohortFilter, requestedPage } = useMemo(() => {
+    const query = new URLSearchParams(location.search);
+    const khoaRaw = query.get('khoa');
+    const khoa = Number(khoaRaw);
+    const trangRaw = query.get('trang');
+    const trang = Number(trangRaw);
+    return {
+      cohortFilter: (khoaRaw && Number.isInteger(khoa) && khoa > 0 ? khoa : 'all') as
+        | number
+        | 'all',
+      requestedPage: trangRaw && Number.isInteger(trang) && trang > 0 ? trang : 1,
+    };
+  }, [location.search]);
 
   useEffect(() => {
     if (!hasSheet) return;
@@ -127,13 +146,55 @@ export default function WishWallSection() {
     [wishes, cohortFilter]
   );
 
-  const shown = filtered.slice(0, visibleCount);
-  const hasMore = filtered.length > shown.length;
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const page = Math.min(requestedPage, totalPages);
+  const pageStart = (page - 1) * PAGE_SIZE;
+  const shown = filtered.slice(pageStart, pageStart + PAGE_SIZE);
+
+  /** Ghi ?khoa / ?trang vào URL, giữ nguyên hash (#loi-chuc) và các query khác */
+  const updateQuery = (mutate: (query: URLSearchParams) => void, replace = false) => {
+    const query = new URLSearchParams(location.search);
+    mutate(query);
+    const search = query.toString();
+    navigate({ search: search ? `?${search}` : '', hash: location.hash }, { replace });
+  };
+
+  /** Cuộn về đầu mục lời chúc khi đổi trang / bộ lọc (tôn trọng reduced motion) */
+  const scrollToSectionTop = () => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    section.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  };
+
+  const goToPage = (next: number) => {
+    const target = Math.min(Math.max(next, 1), totalPages);
+    if (target === page) return;
+    updateQuery((query) => {
+      if (target <= 1) query.delete('trang');
+      else query.set('trang', String(target));
+    });
+    scrollToSectionTop();
+  };
 
   const selectCohort = (value: number | 'all') => {
-    setCohortFilter(value);
-    setVisibleCount(wishWallConfig.initialCount);
+    updateQuery((query) => {
+      if (value === 'all') query.delete('khoa');
+      else query.set('khoa', String(value));
+      query.delete('trang'); // đổi bộ lọc thì quay về trang 1
+    });
+    scrollToSectionTop();
   };
+
+  // URL trỏ tới trang vượt quá số trang hiện có (vd. ?trang=99) → sửa lại URL cho khớp
+  useEffect(() => {
+    if (status !== 'ready' || requestedPage === page) return;
+    const query = new URLSearchParams(location.search);
+    if (page <= 1) query.delete('trang');
+    else query.set('trang', String(page));
+    const search = query.toString();
+    navigate({ search: search ? `?${search}` : '', hash: location.hash }, { replace: true });
+  }, [status, requestedPage, page, location.search, location.hash, navigate]);
 
   const toggleExpanded = (id: string) => {
     setExpanded((current) =>
@@ -144,6 +205,7 @@ export default function WishWallSection() {
   return (
     <section
       id="loi-chuc"
+      ref={sectionRef}
       aria-labelledby="loi-chuc-title"
       className="relative overflow-hidden bg-gradient-to-b from-white via-emerald-50/40 to-white px-4 py-16 dark:from-gray-950 dark:via-emerald-950/10 dark:to-gray-950 sm:px-6 sm:py-24 lg:px-8 lg:py-32"
     >
@@ -213,7 +275,9 @@ export default function WishWallSection() {
         )}
 
         <p className="sr-only" aria-live="polite">
-          {status === 'ready' ? `${filtered.length} lời chúc` : 'Đang tải lời chúc'}
+          {status === 'ready'
+            ? `Trang ${page} trên ${totalPages}, ${filtered.length} lời chúc`
+            : 'Đang tải lời chúc'}
         </p>
 
         {/* Nội dung */}
@@ -242,10 +306,21 @@ export default function WishWallSection() {
               <QuoteIcon className="h-6 w-6" />
             </span>
             <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-300">
-              {wishWallConfig.formUrl
-                ? 'Chưa có lời chúc nào. Hãy là người đầu tiên gửi đôi lời tới Đội!'
-                : 'Tường lời chúc sẽ mở ngay khi form gửi lời chúc được công bố.'}
+              {cohortFilter !== 'all'
+                ? `${cohortLabel(cohortFilter)} chưa có lời chúc nào.`
+                : wishWallConfig.formUrl
+                  ? 'Chưa có lời chúc nào. Hãy là người đầu tiên gửi đôi lời tới Đội!'
+                  : 'Tường lời chúc sẽ mở ngay khi form gửi lời chúc được công bố.'}
             </p>
+            {cohortFilter !== 'all' && (
+              <button
+                type="button"
+                onClick={() => selectCohort('all')}
+                className="mt-4 rounded-full border border-gray-200 bg-white px-5 py-2 text-xs font-semibold text-gray-700 transition-colors hover:border-amber-300 hover:text-amber-700 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:border-amber-700 dark:hover:text-amber-300"
+              >
+                Xem tất cả lời chúc
+              </button>
+            )}
           </div>
         )}
 
@@ -362,16 +437,60 @@ export default function WishWallSection() {
           </div>
         )}
 
-        {status === 'ready' && hasMore && (
-          <div className="mt-8 text-center">
-            <button
-              type="button"
-              onClick={() => setVisibleCount((count) => count + wishWallConfig.pageSize)}
-              className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-6 py-3 text-sm font-semibold text-gray-700 transition-colors hover:border-amber-300 hover:text-amber-700 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:border-amber-700 dark:hover:text-amber-300"
-            >
-              Xem thêm lời chúc
-            </button>
-          </div>
+        {status === 'ready' && totalPages > 1 && (
+          <nav aria-label="Phân trang lời chúc" className="mt-10 flex flex-col items-center gap-3">
+            <p className="text-xs font-medium text-gray-500 dark:text-gray-400">
+              Trang {page} / {totalPages} · {filtered.length} lời chúc
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => goToPage(page - 1)}
+                disabled={page === 1}
+                aria-label="Trang trước"
+                className={pagerButtonClass}
+              >
+                <ChevronIcon direction="left" />
+              </button>
+
+              {paginationItems(page, totalPages).map((item, index) =>
+                item === 'gap' ? (
+                  <span
+                    key={`gap-${index}`}
+                    className="px-1 text-sm text-gray-400 dark:text-gray-500"
+                    aria-hidden="true"
+                  >
+                    …
+                  </span>
+                ) : (
+                  <button
+                    key={item}
+                    type="button"
+                    onClick={() => goToPage(item)}
+                    aria-label={`Trang ${item}`}
+                    aria-current={item === page ? 'page' : undefined}
+                    className={`h-9 min-w-9 rounded-full px-3 text-sm font-semibold transition-colors ${
+                      item === page
+                        ? 'bg-amber-600 text-white shadow-sm'
+                        : 'border border-gray-200 bg-white text-gray-700 hover:border-amber-300 hover:text-amber-700 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:border-amber-700 dark:hover:text-amber-300'
+                    }`}
+                  >
+                    {item}
+                  </button>
+                )
+              )}
+
+              <button
+                type="button"
+                onClick={() => goToPage(page + 1)}
+                disabled={page === totalPages}
+                aria-label="Trang sau"
+                className={pagerButtonClass}
+              >
+                <ChevronIcon direction="right" />
+              </button>
+            </div>
+          </nav>
         )}
       </div>
     </section>
@@ -401,7 +520,60 @@ function FilterButton({ active, label, onClick }: FilterButtonProps) {
   );
 }
 
+/** Nút mũi tên trước/sau của thanh phân trang */
+const pagerButtonClass =
+  'flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 transition-colors hover:border-amber-300 hover:text-amber-700 disabled:cursor-not-allowed disabled:opacity-40 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:border-amber-700 dark:hover:text-amber-300';
+
+/** Danh sách nút số trang: 1 … n-1 n n+1 … cuối (chèn 'gap' cho dấu …) */
+function paginationItems(current: number, total: number): (number | 'gap')[] {
+  if (total <= 7) return Array.from({ length: total }, (_, index) => index + 1);
+
+  const pages = new Set<number>([1, total, current]);
+  if (current <= 3) {
+    [2, 3, 4].forEach((page) => pages.add(page));
+  } else if (current >= total - 2) {
+    [total - 1, total - 2, total - 3].forEach((page) => pages.add(page));
+  } else {
+    pages.add(current - 1);
+    pages.add(current + 1);
+  }
+
+  const sorted = [...pages].filter((page) => page >= 1 && page <= total).sort((a, b) => a - b);
+  const items: (number | 'gap')[] = [];
+  sorted.forEach((page, index) => {
+    const previous = sorted[index - 1];
+    if (previous !== undefined && page - previous > 1) items.push('gap');
+    items.push(page);
+  });
+  return items;
+}
+
 /* ---------- Icons ---------- */
+
+function ChevronIcon({
+  direction,
+  className = 'h-4 w-4',
+}: {
+  direction: 'left' | 'right';
+  className?: string;
+}) {
+  return (
+    <svg
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d={direction === 'left' ? 'M15 6l-6 6 6 6' : 'M9 6l6 6-6 6'}
+      />
+    </svg>
+  );
+}
 
 function QuoteIcon({ className = 'h-5 w-5' }: { className?: string }) {
   return (

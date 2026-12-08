@@ -44,8 +44,7 @@ export const wishWallConfig = {
   },
   /** Giá trị được coi là "đã duyệt" */
   approvedValues: ['x', 'có', 'yes', 'true', '1', 'đã duyệt', 'duyệt', '✓'],
-  /** Số lời chúc hiển thị lúc đầu và mỗi lần bấm "Xem thêm" */
-  initialCount: 9,
+  /** Số lời chúc trên mỗi trang (phân trang thật, trang lưu ở ?trang=N) */
   pageSize: 9,
 } as const;
 
