@@ -240,11 +240,20 @@ export default function Footer() {
 
         {/* Thanh cuối */}
         <div className="flex flex-col items-center justify-between gap-4 text-xs text-gray-500 dark:text-gray-500 md:flex-row">
-          <p className="text-center md:text-left">
-            © {currentYear} {groupInfo.name} — Trường Đại học Sư phạm, Đại học Đà Nẵng.
-            <span className="mx-1 hidden sm:inline">·</span>
-            <span className="block sm:inline">Mọi quyền được bảo lưu.</span>
-          </p>
+          <div className="text-center md:text-left">
+            <p>
+              © {currentYear} {groupInfo.name} — Trường Đại học Sư phạm, Đại học Đà Nẵng.
+              <span className="mx-1 hidden sm:inline">·</span>
+              <span className="block sm:inline">Mọi quyền được bảo lưu.</span>
+            </p>
+            <p className="mt-1.5 text-[11px] leading-relaxed text-gray-400 dark:text-gray-600">
+              <span aria-hidden="true">✨</span> Một sản phẩm của cựu đội viên{' '}
+              <span className="font-semibold text-gray-500 dark:text-gray-400">
+                Nguyễn Đa Đa (Khóa 21)
+              </span>{' '}
+              — Trường Đại học Sư phạm, Đại học Đà Nẵng, nhân dịp kỷ niệm 25 năm thành lập Đội.
+            </p>
+          </div>
 
           <div className="flex flex-wrap items-center justify-center gap-4">
             <button
