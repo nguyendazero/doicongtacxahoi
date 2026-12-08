@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { cohorts, groupInfo } from '../data/groupData';
+import { groupInfo } from '../data/groupData';
 import { responsiveImage } from '../utils/image';
 
 /** Thông tin liên hệ & sinh hoạt của Đội */
@@ -12,7 +12,10 @@ const contact = {
   email: 'doicongtacxahoidhsp2526@gmail.com',
   tiktok: 'https://www.tiktok.com/@ctxhspdn2202?_t=ZS-8zy9MLrKmHc&_r=1',
   facebookName: 'Đội Công Tác Xã Hội - Trường Đại học Sư phạm - ĐHĐN',
-  map: 'https://www.google.com/maps/search/?api=1&query=459%20T%C3%B4n%20%C4%90%E1%BB%A9c%20Th%E1%BA%AFng%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng',
+  facebook: 'https://www.facebook.com/ctxhsuphamdanang',
+  // Toạ độ Trường Đại học Sư phạm – ĐHĐN (459 Tôn Đức Thắng, Hoà Khánh, Đà Nẵng)
+  coords: '16.0616498,108.1591151',
+  map: 'https://www.google.com/maps/search/?api=1&query=16.0616498%2C108.1591151',
 };
 
 const quickLinks = [
@@ -29,7 +32,6 @@ const quickLinks = [
 export default function Footer() {
   const currentYear = new Date().getFullYear();
   const anniversaryYear = groupInfo.foundedYear + groupInfo.anniversaryYear;
-  const facebookSearch = `https://www.facebook.com/search/top?q=${encodeURIComponent(contact.facebookName)}`;
 
   return (
     <footer className="relative bg-white dark:bg-gray-950">
@@ -78,7 +80,7 @@ export default function Footer() {
                 <TikTokIcon className="h-4 w-4" />
               </a>
               <a
-                href={facebookSearch}
+                href={contact.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook Đội Công tác Xã hội"
@@ -145,17 +147,6 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
-              {cohorts.map((cohort, index) => (
-                <li key={cohort.id}>
-                  <Link
-                    to={`/#${cohort.id}`}
-                    className="inline-flex items-center gap-1.5 text-gray-600 transition-colors hover:text-amber-700 dark:text-gray-400 dark:hover:text-amber-300"
-                  >
-                    <span className="h-1 w-1 rounded-full bg-emerald-400" aria-hidden="true" />
-                    Khóa {index + 1}
-                  </Link>
-                </li>
-              ))}
             </ul>
           </div>
 
@@ -176,14 +167,14 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href={facebookSearch}
+                  href={contact.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-start gap-2.5 text-gray-600 transition-colors hover:text-amber-700 dark:text-gray-400 dark:hover:text-amber-300"
                 >
                   <FacebookIcon className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
                   <span className="leading-relaxed">
-                    Messenger
+                    Facebook
                     <span className="mt-0.5 block text-xs text-gray-500 dark:text-gray-500">
                       {contact.facebookName}
                     </span>
@@ -235,7 +226,7 @@ export default function Footer() {
           <div className="relative h-64 w-full sm:h-72">
             <iframe
               title="Bản đồ Trường Đại học Sư phạm – ĐHĐN"
-              src="https://www.google.com/maps?q=459%20T%C3%B4n%20%C4%90%E1%BB%A9c%20Th%E1%BA%AFng%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng&z=16&hl=vi&output=embed"
+              src={`https://www.google.com/maps?q=${contact.coords}&z=17&hl=vi&output=embed`}
               className="h-full w-full border-0 transition-[filter] duration-300 dark:invert dark:hue-rotate-180 dark:brightness-[0.95] dark:contrast-[1.05]"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
