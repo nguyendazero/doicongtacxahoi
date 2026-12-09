@@ -56,6 +56,14 @@ function App() {
                 {cohorts.map((cohort) => (
                   <CohortSection key={cohort.id} cohort={cohort} />
                 ))}
+
+                {/* Ghi chú: danh sách thành viên đầy đủ sẽ được cập nhật thêm */}
+                <div className="px-4 pb-16 sm:px-6 sm:pb-24 lg:px-8">
+                  <p className="mx-auto max-w-3xl rounded-2xl border border-dashed border-amber-300 bg-amber-50/70 px-5 py-4 text-center text-sm leading-relaxed text-amber-800 dark:border-amber-800/60 dark:bg-amber-950/25 dark:text-amber-200">
+                    Danh sách thành viên đầy đủ của các khóa sẽ được cập nhật trong thời gian tới.
+                  </p>
+                </div>
+
                 <Footer />
               </>
             }

@@ -41,7 +41,7 @@ const sectionIds = [
   ...cohorts.map((cohort) => cohort.id),
 ];
 
-/** Header - Thanh điều hướng cố định với dropdown cho Hoạt động và Giai đoạn */
+/** Header - Thanh điều hướng cố định với dropdown cho Hoạt động và Khóa */
 export default function NavBar() {
   const [openMenu, setOpenMenu] = useState<MenuKey | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -349,7 +349,7 @@ export default function NavBar() {
               </div>
             </div>
 
-            {/* Dropdown: Giai đoạn */}
+            {/* Dropdown: Khóa */}
             <div
               className="relative"
               onMouseEnter={() => setOpenMenu('cohorts')}
@@ -373,7 +373,7 @@ export default function NavBar() {
                 onClick={() => setOpenMenu((menu) => (menu === 'cohorts' ? null : 'cohorts'))}
                 className={`${itemBase} ${cohortsActive ? itemActive : itemIdle}`}
               >
-                Giai đoạn
+                Khóa
                 <ChevronIcon
                   className={`h-3.5 w-3.5 transition-transform duration-200 ${
                     openMenu === 'cohorts' ? 'rotate-180' : ''
@@ -385,7 +385,7 @@ export default function NavBar() {
               <div
                 ref={cohortsPanelRef}
                 role="menu"
-                aria-label="Giai đoạn"
+                aria-label="Khóa"
                 className={`absolute left-1/2 top-full w-[300px] -translate-x-1/2 origin-top pt-3 transition-[opacity,transform] duration-200 ${
                   openMenu === 'cohorts'
                     ? 'pointer-events-auto visible scale-100 opacity-100'
@@ -398,7 +398,7 @@ export default function NavBar() {
                     aria-hidden="true"
                   />
                   {cohorts.map((cohort, index) => {
-                    const subtitle = cohort.theme;
+                    const subtitle = `${cohort.period} · ${cohort.theme}`;
 
                     return (
                       <button
@@ -514,7 +514,7 @@ export default function NavBar() {
           </MobileGroup>
 
           <MobileGroup
-            label="Giai đoạn"
+            label="Khóa"
             icon={<LayersIcon className="h-4 w-4" />}
             open={mobileGroup === 'cohorts'}
             onToggle={() => setMobileGroup((group) => (group === 'cohorts' ? null : 'cohorts'))}

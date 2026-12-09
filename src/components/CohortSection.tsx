@@ -10,7 +10,7 @@ interface CohortPalette {
   wash: string;
   /** Quầng sáng trang trí hai bên */
   glow: string;
-  /** Badge tên giai đoạn */
+  /** Badge tên khóa */
   badge: string;
   /** Chấm tròn ở divider */
   dot: string;
@@ -60,7 +60,7 @@ const colorClasses: Record<string, CohortPalette> = {
   },
 };
 
-/** CohortSection - Section hiển thị một giai đoạn với danh sách thành viên */
+/** CohortSection - Section hiển thị một khóa với danh sách thành viên */
 export default function CohortSection({ cohort }: CohortSectionProps) {
   const colors = colorClasses[cohort.color] || colorClasses.amber;
 
@@ -88,7 +88,7 @@ export default function CohortSection({ cohort }: CohortSectionProps) {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-current opacity-75" aria-hidden="true" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-current" aria-hidden="true" />
             </span>
-            {cohort.name} · {cohort.theme}
+            {cohort.name}
           </span>
 
           <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed">
@@ -122,7 +122,7 @@ export default function CohortSection({ cohort }: CohortSectionProps) {
         {/* Member count */}
         <div className="mt-10 text-center">
           <p className="text-gray-500 dark:text-gray-400">
-            1 vài thành viên của giai đoạn
+            1 vài thành viên của khóa
           </p>
         </div>
       </div>

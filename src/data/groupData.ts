@@ -23,11 +23,11 @@ export interface ExecutiveMember {
 
 export interface Cohort {
   id: string;
-  name: string;            // Tên giai đoạn (VD: "Giai đoạn 2002 - 2007")
+  name: string;            // Tên khóa (VD: "Khóa 1")
   period: string;          // Khoảng năm (VD: "2002 - 2007")
-  theme: string;           // Tên ngắn của giai đoạn (VD: "Khởi đầu")
-  description: string;     // Mô tả ngắn về giai đoạn
-  color: string;           // Màu theme cho giai đoạn (Tailwind color class)
+  theme: string;           // Tên ngắn của khóa (VD: "Khởi đầu")
+  description: string;     // Mô tả ngắn về khóa
+  color: string;           // Màu theme cho khóa (Tailwind color class)
   members: Member[];
 }
 
@@ -62,17 +62,17 @@ export const groupInfo: GroupInfo = {
   mainImageAlt: 'Đội Công tác Xã hội - 25 năm tuổi',
 };
 
-/** Dữ liệu 5 giai đoạn (MOCK DATA - THAY THẾ KHI CÓ DỮ LIỆU THỰC) */
+/** Dữ liệu 5 khóa (MOCK DATA - THAY THẾ KHI CÓ DỮ LIỆU THỰC) */
 export const cohorts: Cohort[] = [
   {
     id: 'giai-doan-1',
-    name: 'Giai đoạn 2002 - 2007',
+    name: 'Khóa 1',
     period: '2002 - 2007',
     theme: 'Khởi đầu',
     description: 'Những người đặt nền móng, bắt đầu hành trình với lòng nhiệt huyết và ý chí sắt.',
     color: 'amber',
     members: [
-      { id: 'k1-m1', name: 'Nguyễn Văn An', role: 'Đội trưởng giai đoạn 1', bio: 'Người gieo mầm yêu thương đầu tiên', avatar: '/doicongtacxahoi/images/placeholder-avatar.svg', avatarFallback: 'NVA' },
+      { id: 'k1-m1', name: 'Nguyễn Văn An', role: 'Đội trưởng khóa 1', bio: 'Người gieo mầm yêu thương đầu tiên', avatar: '/doicongtacxahoi/images/placeholder-avatar.svg', avatarFallback: 'NVA' },
       { id: 'k1-m2', name: 'Trần Thị Bình', role: 'Phó đội trưởng', bio: 'Luôn đi đầu trong mọi công tác', avatar: '/doicongtacxahoi/images/placeholder-avatar.svg', avatarFallback: 'TTB' },
       { id: 'k1-m3', name: 'Lê Văn Cường', role: 'Bí thư chi đoàn', bio: 'Cầu nối giữa các thế hệ', avatar: '/doicongtacxahoi/images/placeholder-avatar.svg', avatarFallback: 'LVC' },
       { id: 'k1-m4', name: 'Phạm Thị Dung', role: 'Tổ trưởng tổ truyền thông', bio: 'Kể câu chuyện đội qua hình ảnh', avatar: '/doicongtacxahoi/images/placeholder-avatar.svg', avatarFallback: 'PTD' },
@@ -82,13 +82,13 @@ export const cohorts: Cohort[] = [
   },
   {
     id: 'giai-doan-2',
-    name: 'Giai đoạn 2007 - 2012',
+    name: 'Khóa 2',
     period: '2007 - 2012',
     theme: 'Vươn xa',
     description: 'Kế thừa và phát triển, mở rộng phạm vi hoạt động đến nhiều nơi hơn.',
     color: 'emerald',
     members: [
-      { id: 'k2-m1', name: 'Đặng Văn Giang', role: 'Đội trưởng giai đoạn 2', bio: 'Dẫn dắt đội vươn tới tầm nhìn mới', avatar: '/doicongtacxahoi/images/placeholder-avatar.svg', avatarFallback: 'DVG' },
+      { id: 'k2-m1', name: 'Đặng Văn Giang', role: 'Đội trưởng khóa 2', bio: 'Dẫn dắt đội vươn tới tầm nhìn mới', avatar: '/doicongtacxahoi/images/placeholder-avatar.svg', avatarFallback: 'DVG' },
       { id: 'k2-m2', name: 'Bùi Thị Hạnh', role: 'Phó đội trưởng', bio: 'Tâm huyết với công tác xã hội', avatar: '/doicongtacxahoi/images/placeholder-avatar.svg', avatarFallback: 'BTH' },
       { id: 'k2-m3', name: 'Ngô Văn Khánh', role: 'Tổ trưởng tổ đối ngoại', bio: 'Xây dựng cầu nối hợp tác', avatar: '/doicongtacxahoi/images/placeholder-avatar.svg', avatarFallback: 'NVK' },
       { id: 'k2-m4', name: 'Dương Thị Lan', role: 'Tổ trưởng tổ chương trình', bio: 'Sáng tạo những chương trình ý nghĩa', avatar: '/doicongtacxahoi/images/placeholder-avatar.svg', avatarFallback: 'DTL' },
@@ -99,13 +99,13 @@ export const cohorts: Cohort[] = [
   },
   {
     id: 'giai-doan-3',
-    name: 'Giai đoạn 2012 - 2017',
+    name: 'Khóa 3',
     period: '2012 - 2017',
     theme: 'Đổi mới',
     description: 'Đổi mới tư duy, áp dụng công nghệ, lan tỏa giá trị nhân văn rộng hơn.',
     color: 'blue',
     members: [
-      { id: 'k3-m1', name: 'Võ Văn Sang', role: 'Đội trưởng giai đoạn 3', bio: 'Đổi mới để phát triển bền vững', avatar: '/doicongtacxahoi/images/placeholder-avatar.svg', avatarFallback: 'VVS' },
+      { id: 'k3-m1', name: 'Võ Văn Sang', role: 'Đội trưởng khóa 3', bio: 'Đổi mới để phát triển bền vững', avatar: '/doicongtacxahoi/images/placeholder-avatar.svg', avatarFallback: 'VVS' },
       { id: 'k3-m2', name: 'Đinh Thị Thu', role: 'Phó đội trưởng', bio: 'Cảm hứng cho thế hệ trẻ', avatar: '/doicongtacxahoi/images/placeholder-avatar.svg', avatarFallback: 'DTT' },
       { id: 'k3-m3', name: 'Huỳnh Văn Út', role: 'Tổ trưởng tổ kỹ thuật', bio: 'Công nghệ phục vụ nhân văn', avatar: '/doicongtacxahoi/images/placeholder-avatar.svg', avatarFallback: 'HVU' },
       { id: 'k3-m4', name: 'Trần Thị Vinh', role: 'Tổ trưởng tổ tài chính', bio: 'Minh bạch, hiệu quả từng đồng', avatar: '/doicongtacxahoi/images/placeholder-avatar.svg', avatarFallback: 'TTV' },
@@ -115,13 +115,13 @@ export const cohorts: Cohort[] = [
   },
   {
     id: 'giai-doan-4',
-    name: 'Giai đoạn 2017 - 2022',
+    name: 'Khóa 4',
     period: '2017 - 2022',
     theme: 'Mở rộng',
     description: 'Mở rộng mạng lưới, kết nối nhiều cộng đồng, lan tỏa thiện nguyện xa hơn.',
     color: 'violet',
     members: [
-      { id: 'k4-m1', name: 'Phạm Văn Anh', role: 'Đội trưởng giai đoạn 4', bio: 'Kết nối - Lan tỏa - Bền vững', avatar: '/doicongtacxahoi/images/placeholder-avatar.svg', avatarFallback: 'PVA' },
+      { id: 'k4-m1', name: 'Phạm Văn Anh', role: 'Đội trưởng khóa 4', bio: 'Kết nối - Lan tỏa - Bền vững', avatar: '/doicongtacxahoi/images/placeholder-avatar.svg', avatarFallback: 'PVA' },
       { id: 'k4-m2', name: 'Trương Thị Bình', role: 'Phó đội trưởng', bio: 'Mỗi hành động là một mầm mống', avatar: '/doicongtacxahoi/images/placeholder-avatar.svg', avatarFallback: 'TTB' },
       { id: 'k4-m3', name: 'Đỗ Văn Cường', role: 'Tổ trưởng tổ truyền thông', bio: 'Truyền cảm hứng qua mọi kênh', avatar: '/doicongtacxahoi/images/placeholder-avatar.svg', avatarFallback: 'DVC' },
       { id: 'k4-m4', name: 'Vũ Thị Dung', role: 'Tổ trưởng tổ hoạt động', bio: 'Tổ chức sự kiện đậm chất nhân văn', avatar: '/doicongtacxahoi/images/placeholder-avatar.svg', avatarFallback: 'VTD' },
@@ -133,13 +133,13 @@ export const cohorts: Cohort[] = [
   },
   {
     id: 'giai-doan-5',
-    name: 'Giai đoạn 2022 - 2027',
+    name: 'Khóa 5',
     period: '2022 - 2027',
     theme: 'Thương nối',
     description: 'Thế hệ trẻ tiếp nối, mang hơi thở mới, công nghệ mới, trái tim vẫn nóng như ngày nào.',
     color: 'rose',
     members: [
-      { id: 'k5-m1', name: 'Nguyễn Văn Minh', role: 'Đội trưởng giai đoạn 5', bio: 'Tiếp nối ngọn lửa truyền thống', avatar: '/doicongtacxahoi/images/placeholder-avatar.svg', avatarFallback: 'NVM' },
+      { id: 'k5-m1', name: 'Nguyễn Văn Minh', role: 'Đội trưởng khóa 5', bio: 'Tiếp nối ngọn lửa truyền thống', avatar: '/doicongtacxahoi/images/placeholder-avatar.svg', avatarFallback: 'NVM' },
       { id: 'k5-m2', name: 'Trần Thị Nga', role: 'Phó đội trưởng', bio: 'Sáng tạo - Kết nối - Chia sẻ', avatar: '/doicongtacxahoi/images/placeholder-avatar.svg', avatarFallback: 'TTN' },
       { id: 'k5-m3', name: 'Lê Văn Oanh', role: 'Tổ trưởng tổ đối ngoại', bio: 'Mở rộng vòng tay yêu thương', avatar: '/doicongtacxahoi/images/placeholder-avatar.svg', avatarFallback: 'LVO' },
       { id: 'k5-m4', name: 'Phạm Thị Quỳnh', role: 'Tổ trưởng tổ chương trình', bio: 'Chương trình chạm đến trái tim', avatar: '/doicongtacxahoi/images/placeholder-avatar.svg', avatarFallback: 'PTQ' },
