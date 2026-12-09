@@ -41,7 +41,7 @@ export default function TimelineSection() {
           </h2>
 
           <p className="mx-auto max-w-2xl text-lg leading-relaxed text-gray-600 dark:text-gray-300">
-            Từ ngày thành lập 22-02-2002 đến chặng đường kỷ niệm 25 năm — mỗi khóa là một mốc
+            Từ ngày thành lập 22-02-2002 đến chặng đường kỷ niệm 25 năm — mỗi giai đoạn là một mốc
             son trong hành trình yêu thương, chia sẻ và kết nối.
           </p>
 

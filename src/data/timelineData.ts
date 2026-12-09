@@ -2,7 +2,7 @@ import { cohorts, groupInfo } from './groupData';
 
 export interface TimelineMilestone {
   id: string;
-  /** Nhãn hiển thị trên trục thời gian: năm thành lập / kỷ niệm / tên khóa */
+  /** Nhãn hiển thị trên trục thời gian: năm thành lập / kỷ niệm / tên giai đoạn */
   label: string;
   title: string;
   description: string;
@@ -12,7 +12,7 @@ export interface TimelineMilestone {
  * Các mốc của dòng thời gian 25 năm.
  *
  * Dữ liệu lấy từ những gì đã có thật trên site: ngày thành lập (22-02-2002),
- * tên + mô tả 5 khóa trong `groupData.ts`, và mốc kỷ niệm 25 năm.
+ * tên + mô tả 5 giai đoạn trong `groupData.ts`, và mốc kỷ niệm 25 năm.
  * Khi có thêm mốc lịch sử thật (các chương trình lớn, ngày kỷ niệm chính thức),
  * chỉ cần thêm phần tử vào mảng này.
  */
@@ -26,8 +26,8 @@ export const timelineMilestones: TimelineMilestone[] = [
   },
   ...cohorts.map((cohort, index) => ({
     id: cohort.id,
-    label: `Khóa ${index + 1}`,
-    title: cohort.name.split(' - ').slice(1).join(' - ') || cohort.name,
+    label: cohort.period,
+    title: `Giai đoạn ${index + 1} · ${cohort.theme}`,
     description: cohort.description,
   })),
   {

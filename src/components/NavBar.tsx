@@ -41,7 +41,7 @@ const sectionIds = [
   ...cohorts.map((cohort) => cohort.id),
 ];
 
-/** Header - Thanh điều hướng cố định với dropdown cho Hoạt động và Khóa */
+/** Header - Thanh điều hướng cố định với dropdown cho Hoạt động và Giai đoạn */
 export default function NavBar() {
   const [openMenu, setOpenMenu] = useState<MenuKey | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -223,7 +223,7 @@ export default function NavBar() {
 
   const introActive = activeId === 'gioi-thieu';
   const activitiesActive = activeId.startsWith('hoat-dong');
-  const cohortsActive = activeId.startsWith('khoa-');
+  const cohortsActive = activeId.startsWith('giai-doan-');
   const galleryActive = isGallery;
 
   const itemBase =
@@ -349,7 +349,7 @@ export default function NavBar() {
               </div>
             </div>
 
-            {/* Dropdown: Khóa */}
+            {/* Dropdown: Giai đoạn */}
             <div
               className="relative"
               onMouseEnter={() => setOpenMenu('cohorts')}
@@ -373,7 +373,7 @@ export default function NavBar() {
                 onClick={() => setOpenMenu((menu) => (menu === 'cohorts' ? null : 'cohorts'))}
                 className={`${itemBase} ${cohortsActive ? itemActive : itemIdle}`}
               >
-                Khóa
+                Giai đoạn
                 <ChevronIcon
                   className={`h-3.5 w-3.5 transition-transform duration-200 ${
                     openMenu === 'cohorts' ? 'rotate-180' : ''
@@ -385,7 +385,7 @@ export default function NavBar() {
               <div
                 ref={cohortsPanelRef}
                 role="menu"
-                aria-label="Khóa"
+                aria-label="Giai đoạn"
                 className={`absolute left-1/2 top-full w-[300px] -translate-x-1/2 origin-top pt-3 transition-[opacity,transform] duration-200 ${
                   openMenu === 'cohorts'
                     ? 'pointer-events-auto visible scale-100 opacity-100'
@@ -398,7 +398,7 @@ export default function NavBar() {
                     aria-hidden="true"
                   />
                   {cohorts.map((cohort, index) => {
-                    const subtitle = cohort.name.split(' - ').slice(1).join(' - ');
+                    const subtitle = cohort.theme;
 
                     return (
                       <button
@@ -414,7 +414,7 @@ export default function NavBar() {
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="block text-sm font-semibold text-gray-900 dark:text-white">
-                            Khóa {index + 1}
+                            {cohort.name}
                           </span>
                           <span className="block truncate text-xs text-gray-500 dark:text-gray-400">
                             {subtitle}
@@ -514,19 +514,19 @@ export default function NavBar() {
           </MobileGroup>
 
           <MobileGroup
-            label="Khóa"
+            label="Giai đoạn"
             icon={<LayersIcon className="h-4 w-4" />}
             open={mobileGroup === 'cohorts'}
             onToggle={() => setMobileGroup((group) => (group === 'cohorts' ? null : 'cohorts'))}
           >
-            {cohorts.map((cohort, index) => (
+            {cohorts.map((cohort) => (
               <button
                 key={cohort.id}
                 type="button"
                 onClick={() => goToSection(cohort.id)}
                 className="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-gray-600 transition-colors hover:bg-amber-50 hover:text-amber-700 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-amber-300"
               >
-                <span>Khóa {index + 1}</span>
+                <span>{cohort.name}</span>
               </button>
             ))}
           </MobileGroup>
