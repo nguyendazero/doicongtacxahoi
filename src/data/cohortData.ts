@@ -109,7 +109,8 @@ export const khoaList: Cohort[] = Array.from({ length: KHOA_COUNT }, (_, index) 
   return {
     id: `khoa-${khoa}`,
     name: `Khóa ${khoa}`,
-    period: `${startYear} - ${startYear + 1}`,
+    // Năm đầu là năm nhập học, năm sau là năm tốt nghiệp (4 năm).
+    period: `${startYear} - ${startYear + 4}`,
     theme: themes[index % themes.length],
     description: descriptions[index % descriptions.length],
     color: palette[index % palette.length],
