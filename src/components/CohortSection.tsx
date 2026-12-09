@@ -71,7 +71,7 @@ export default function CohortSection() {
     <section
       id="cac-khoa"
       className="relative overflow-hidden bg-gradient-to-b from-white via-emerald-50/40 to-white px-4 py-16 dark:from-gray-950 dark:via-emerald-950/10 dark:to-gray-950 sm:px-6 sm:py-24 lg:px-8 lg:py-32"
-      aria-labelledby="cac-khoa-title"
+      aria-label="Bảng vàng 26 khóa"
     >
       {/* Background decoration */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -90,14 +90,7 @@ export default function CohortSection() {
             Bảng vàng 26 khóa
           </span>
 
-          <h2
-            id="cac-khoa-title"
-            className="mb-4 mt-4 text-3xl font-bold text-gray-900 dark:text-white sm:text-4xl"
-          >
-            Các khóa
-          </h2>
-
-          <p className="mx-auto max-w-2xl text-lg leading-relaxed text-gray-600 dark:text-gray-300">
+          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-gray-600 dark:text-gray-300">
             26 khóa, 26 câu chuyện. Chọn một khóa để xem những gương mặt đã cùng Đội viết nên
             hành trình yêu thương, chia sẻ và kết nối.
           </p>
