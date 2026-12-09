@@ -104,7 +104,7 @@ function makeMembers(khoa: number): Member[] {
 
 export const khoaList: Cohort[] = Array.from({ length: KHOA_COUNT }, (_, index) => {
   const khoa = index + 1;
-  const startYear = 2001 + khoa;
+  const startYear = 2000 + khoa;
 
   return {
     id: `khoa-${khoa}`,
