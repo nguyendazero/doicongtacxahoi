@@ -8,7 +8,8 @@ import {
   type RefObject,
 } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { cohorts, groupInfo } from '../data/groupData';
+import { groupInfo } from '../data/groupData';
+import { khoaList } from '../data/cohortData';
 
 type MenuKey = 'activities' | 'cohorts';
 
@@ -38,7 +39,7 @@ const sectionIds = [
   'gioi-thieu',
   'hoat-dong-tinh-nguyen',
   'hoat-dong-khac',
-  ...cohorts.map((cohort) => cohort.id),
+  'cac-khoa',
 ];
 
 /** Header - Thanh điều hướng cố định với dropdown cho Hoạt động và Khóa */
@@ -81,6 +82,22 @@ export default function NavBar() {
         window.history.replaceState(null, '', `#${id}`);
       } else {
         navigate(`/#${id}`);
+      }
+    },
+    [closeAll, isHome, navigate]
+  );
+
+  /** Chọn một khóa rồi cuộn tới bảng khóa */
+  const goToKhoa = useCallback(
+    (khoa: number) => {
+      closeAll();
+      navigate({ pathname: '/', search: `?khoa=${khoa}`, hash: '#cac-khoa' });
+      if (isHome) {
+        window.setTimeout(() => {
+          document
+            .getElementById('cac-khoa')
+            ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 80);
       }
     },
     [closeAll, isHome, navigate]
@@ -223,7 +240,7 @@ export default function NavBar() {
 
   const introActive = activeId === 'gioi-thieu';
   const activitiesActive = activeId.startsWith('hoat-dong');
-  const cohortsActive = activeId.startsWith('giai-doan-');
+  const cohortsActive = activeId === 'cac-khoa';
   const galleryActive = isGallery;
 
   const itemBase =
@@ -386,7 +403,7 @@ export default function NavBar() {
                 ref={cohortsPanelRef}
                 role="menu"
                 aria-label="Khóa"
-                className={`absolute left-1/2 top-full w-[300px] -translate-x-1/2 origin-top pt-3 transition-[opacity,transform] duration-200 ${
+                className={`absolute left-1/2 top-full w-[340px] -translate-x-1/2 origin-top pt-3 transition-[opacity,transform] duration-200 ${
                   openMenu === 'cohorts'
                     ? 'pointer-events-auto visible scale-100 opacity-100'
                     : 'pointer-events-none invisible scale-95 opacity-0'
@@ -397,32 +414,30 @@ export default function NavBar() {
                     className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-l border-t border-amber-100 bg-white dark:border-gray-800 dark:bg-gray-900"
                     aria-hidden="true"
                   />
-                  {cohorts.map((cohort, index) => {
-                    const subtitle = `${cohort.period} · ${cohort.theme}`;
-
-                    return (
+                  <div className="grid max-h-80 grid-cols-2 gap-1 overflow-y-auto p-1">
+                    {khoaList.map((cohort, index) => (
                       <button
                         key={cohort.id}
                         type="button"
                         role="menuitem"
                         data-menu-item
-                        onClick={() => goToSection(cohort.id)}
-                        className="flex w-full items-center gap-3 rounded-xl p-2.5 text-left transition-colors hover:bg-amber-50 focus:bg-amber-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 dark:hover:bg-gray-800 dark:focus:bg-gray-800"
+                        onClick={() => goToKhoa(index + 1)}
+                        className="flex items-center gap-2 rounded-lg px-2 py-2 text-left transition-colors hover:bg-amber-50 focus:bg-amber-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 dark:hover:bg-gray-800 dark:focus:bg-gray-800"
                       >
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-amber-400 to-emerald-500 text-xs font-bold text-white shadow-sm">
-                          {String(index + 1).padStart(2, '0')}
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-amber-400 to-emerald-500 text-[11px] font-bold text-white shadow-sm">
+                          {index + 1}
                         </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block text-sm font-semibold text-gray-900 dark:text-white">
+                        <span className="min-w-0">
+                          <span className="block truncate text-xs font-semibold text-gray-900 dark:text-white">
                             {cohort.name}
                           </span>
-                          <span className="block truncate text-xs text-gray-500 dark:text-gray-400">
-                            {subtitle}
+                          <span className="block truncate text-[10px] text-gray-500 dark:text-gray-400">
+                            {cohort.period}
                           </span>
                         </span>
                       </button>
-                    );
-                  })}
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
@@ -519,16 +534,18 @@ export default function NavBar() {
             open={mobileGroup === 'cohorts'}
             onToggle={() => setMobileGroup((group) => (group === 'cohorts' ? null : 'cohorts'))}
           >
-            {cohorts.map((cohort) => (
-              <button
-                key={cohort.id}
-                type="button"
-                onClick={() => goToSection(cohort.id)}
-                className="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-gray-600 transition-colors hover:bg-amber-50 hover:text-amber-700 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-amber-300"
-              >
-                <span>{cohort.name}</span>
-              </button>
-            ))}
+            <div className="grid grid-cols-2 gap-1">
+              {khoaList.map((cohort, index) => (
+                <button
+                  key={cohort.id}
+                  type="button"
+                  onClick={() => goToKhoa(index + 1)}
+                  className="flex items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-left text-sm text-gray-600 transition-colors hover:bg-amber-50 hover:text-amber-700 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-amber-300"
+                >
+                  <span>{cohort.name}</span>
+                </button>
+              ))}
+            </div>
           </MobileGroup>
 
           <Link

@@ -37,3 +37,25 @@ html.dark body {
   width: 100%;
   min-height: 100vh;
 }
+
+/* Hiệu ứng xuất hiện khi chọn khóa khác trong "Các khóa" */
+@keyframes khoa-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-khoa-in {
+  animation: khoa-in 0.45s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-khoa-in {
+    animation: none;
+  }
+}
