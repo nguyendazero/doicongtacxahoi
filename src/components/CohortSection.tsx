@@ -169,7 +169,7 @@ export default function CohortSection() {
                     {active.theme}
                   </span>
                   <span className="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-600 dark:bg-gray-800 dark:text-gray-300">
-                    8 thành viên tiêu biểu
+                    Một vài thành viên của khóa
                   </span>
                 </div>
 
@@ -190,9 +190,9 @@ export default function CohortSection() {
 
             {/* Danh sách thành viên */}
             <div
-              className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
+              className="mx-auto mt-8 grid max-w-4xl grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
               role="list"
-              aria-label={`Danh sách thành viên ${active.name}`}
+              aria-label={`Một vài thành viên của ${active.name}`}
             >
               {active.members.map((member, index) => (
                 <MemberCard

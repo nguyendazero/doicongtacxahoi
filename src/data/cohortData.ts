@@ -1,7 +1,7 @@
 /**
  * Danh sách 26 khóa của Đội Công tác Xã hội (MOCK DATA).
  *
- * Mỗi khóa có 8 thành viên mẫu để xem trước giao diện.
+ * Mỗi khóa có 4 thành viên mẫu để xem trước giao diện.
  * Thay bằng dữ liệu thật khi có danh sách chính thức.
  * Dữ liệu 5 giai đoạn của "Hành trình 25 năm" vẫn nằm trong `groupData.ts`.
  */
@@ -77,11 +77,14 @@ function initialsOf(name: string): string {
   return `${first}${last}`.toUpperCase();
 }
 
-/** Tạo 8 thành viên mẫu cho một khóa. */
+/** Số thành viên mẫu hiển thị cho mỗi khóa. */
+export const MEMBERS_PER_KHOA = 4;
+
+/** Tạo 4 thành viên mẫu cho một khóa. */
 function makeMembers(khoa: number): Member[] {
-  return Array.from({ length: 8 }, (_, index) => {
+  return Array.from({ length: MEMBERS_PER_KHOA }, (_, index) => {
     // Dùng chỉ số khác nhau cho từng phần để tên không trùng nhau trong một khóa.
-    const seed = khoa * 8 + index;
+    const seed = khoa * MEMBERS_PER_KHOA + index;
     const name = [
       surnames[(seed * 3) % surnames.length],
       middles[(seed * 5) % middles.length],
