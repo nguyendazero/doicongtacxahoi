@@ -1,6 +1,6 @@
 # Đội Công tác Xã hội — Kỷ niệm 25 năm
 
-Website kỷ niệm 25 năm thành lập Đội Công tác Xã hội (Trường Đại học Sư phạm – ĐHĐN).
+Website kỷ niệm 25 năm thành lập Đội Công tác Xã hội (Trường Đại học Sư phạm – Đại học Đà Nẵng).
 Nội dung được khai báo trong source, build tĩnh và deploy lên GitHub Pages.
 
 ## URL

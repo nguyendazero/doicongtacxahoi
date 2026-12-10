@@ -166,7 +166,7 @@ export const executiveBoard: ExecutiveMember[] = [
     id: 'ex-1',
     name: 'Hiên Dũng',
     position: 'Đội trưởng',
-    cohort: 'Lớp 25SCD - Khoa Sử - Địa - Chính trị - ĐHSP - ĐHĐN',
+    cohort: 'Lớp 25SCD - Khoa Sử - Địa - Chính trị - ĐHSP - Đại học Đà Nẵng',
     avatar: '/doicongtacxahoi/doitruong.jpg',
     avatarFallback: 'HD'
   },
@@ -174,7 +174,7 @@ export const executiveBoard: ExecutiveMember[] = [
     id: 'ex-2',
     name: 'Trần Nguyễn Thuý Ngân',
     position: 'Đội phó Đối Ngoại kiêm Trưởng ban Kỹ Nghệ',
-    cohort: 'Lớp 25CBC2 - Khoa Ngữ văn - Truyền thông - ĐHSP - ĐHĐN',
+    cohort: 'Lớp 25CBC2 - Khoa Ngữ văn - Truyền thông - ĐHSP - Đại học Đà Nẵng',
     avatar: '/doicongtacxahoi/kynghe.jpg',
     avatarFallback: 'TNTN'
   },
@@ -182,7 +182,7 @@ export const executiveBoard: ExecutiveMember[] = [
     id: 'ex-3',
     name: 'Huỳnh Ngọc Hòa',
     position: 'Đội phó Đối Nội kiêm Trưởng ban Sự kiện',
-    cohort: 'Lớp 25CVHH - Khoa Ngữ văn - Truyền thông - ĐHSP - ĐHĐN',
+    cohort: 'Lớp 25CVHH - Khoa Ngữ văn - Truyền thông - ĐHSP - Đại học Đà Nẵng',
     avatar: '/doicongtacxahoi/sukien.jpg',
     avatarFallback: 'HNH'
   },
@@ -191,7 +191,7 @@ export const executiveBoard: ExecutiveMember[] = [
     id: 'ex-4',
     name: 'Huỳnh Thị Kim Hằng',
     position: 'Trưởng ban Tình nguyện',
-    cohort: 'Lớp 25CHD - Khoa Lý - Hóa - ĐHSP - ĐHĐN',
+    cohort: 'Lớp 25CHD - Khoa Lý - Hóa - ĐHSP - Đại học Đà Nẵng',
     avatar: '/doicongtacxahoi/tinhnguyen.jpg',
     avatarFallback: 'HTKH'
   },
@@ -199,7 +199,7 @@ export const executiveBoard: ExecutiveMember[] = [
     id: 'ex-5',
     name: 'Trần Việt Trinh',
     position: 'Trưởng ban Truyền Thông',
-    cohort: 'Lớp 25SLS - Khoa Sử - Địa - Chính trị - ĐHSP - ĐHĐN',
+    cohort: 'Lớp 25SLS - Khoa Sử - Địa - Chính trị - ĐHSP - Đại học Đà Nẵng',
     avatar: '/doicongtacxahoi/truyenthong.jpg',
     avatarFallback: 'TVT'
   },
@@ -207,7 +207,7 @@ export const executiveBoard: ExecutiveMember[] = [
     id: 'ex-6',
     name: 'Huỳnh Thị Thanh Trúc',
     position: 'Trưởng ban Hậu Cần',
-    cohort: 'Lớp 25STH1 - Khoa Giáo dục Tiểu học - Mầm non - ĐHSP - ĐHĐN',
+    cohort: 'Lớp 25STH1 - Khoa Giáo dục Tiểu học - Mầm non - ĐHSP - Đại học Đà Nẵng',
     avatar: '/doicongtacxahoi/haucan.jpg',
     avatarFallback: 'HTTT'
   },
@@ -215,7 +215,7 @@ export const executiveBoard: ExecutiveMember[] = [
     id: 'ex-7',
     name: 'Lê Đinh Tiên Hoàng',
     position: 'Trưởng ban Phong trào',
-    cohort: 'Lớp 25SCD - Khoa Sử - Địa - Chính trị - ĐHSP - ĐHĐN',
+    cohort: 'Lớp 25SCD - Khoa Sử - Địa - Chính trị - ĐHSP - Đại học Đà Nẵng',
     avatar: '/doicongtacxahoi/phongtrao.jpg',
     avatarFallback: 'LDTH'
   },

@@ -8,12 +8,12 @@ const contact = {
   founded: '22-2-2002',
   meetingTime: '19h00 tối thứ 5 hằng tuần',
   venue: 'Sảnh nhà đa năng C3',
-  address: '459 Tôn Đức Thắng, Trường Đại học Sư phạm – ĐHĐN, Đà Nẵng',
+  address: '459 Tôn Đức Thắng, Trường Đại học Sư phạm – Đại học Đà Nẵng',
   email: 'doicongtacxahoidhsp2526@gmail.com',
   tiktok: 'https://www.tiktok.com/@ctxhspdn2202?_t=ZS-8zy9MLrKmHc&_r=1',
-  facebookName: 'Đội Công Tác Xã Hội - Trường Đại học Sư phạm - ĐHĐN',
+  facebookName: 'Đội Công Tác Xã Hội - Trường Đại học Sư phạm - Đại học Đà Nẵng',
   facebook: 'https://www.facebook.com/ctxhsuphamdanang',
-  // Toạ độ Trường Đại học Sư phạm – ĐHĐN (459 Tôn Đức Thắng, Hoà Khánh, Đà Nẵng)
+  // Toạ độ Trường Đại học Sư phạm – Đại học Đà Nẵng (459 Tôn Đức Thắng, Hoà Khánh, Đà Nẵng)
   coords: '16.0616498,108.1591151',
   map: 'https://www.google.com/maps/search/?api=1&query=16.0616498%2C108.1591151',
 };
@@ -54,7 +54,7 @@ export default function Footer() {
                   {groupInfo.name}
                 </span>
                 <span className="mt-0.5 block text-xs font-medium text-gray-500 dark:text-gray-400">
-                  Trường Đại học Sư phạm – ĐHĐN
+                  Trường Đại học Sư phạm – Đại học Đà Nẵng
                 </span>
               </span>
             </a>
@@ -91,7 +91,7 @@ export default function Footer() {
               <a
                 href={`mailto:${contact.email}`}
                 aria-label="Gửi email cho Đội"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 text-emerald-700 transition-colors hover:border-emerald-300 hover:text-emerald-600 dark:border-gray-800 dark:text-emerald-400 dark:hover:border-emerald-700 dark:hover:text-emerald-300"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 text-[#EA4335] transition-colors hover:border-red-300 hover:text-red-700 dark:border-gray-800 dark:text-red-400 dark:hover:border-red-700 dark:hover:text-red-300"
               >
                 <MailIcon className="h-4 w-4" />
               </a>
@@ -142,7 +142,7 @@ export default function Footer() {
                     to={link.to}
                     className="inline-flex items-center gap-1.5 text-gray-600 transition-colors hover:text-emerald-700 dark:text-gray-400 dark:hover:text-emerald-300"
                   >
-                    <span className="h-1 w-1 rounded-full bg-amber-400" aria-hidden="true" />
+                    <span className="h-1 w-1 rounded-full bg-emerald-600 dark:bg-emerald-400" aria-hidden="true" />
                     {link.label}
                   </Link>
                 </li>
@@ -161,7 +161,7 @@ export default function Footer() {
                   href={`mailto:${contact.email}`}
                   className="flex items-start gap-2.5 text-gray-600 transition-colors hover:text-emerald-700 dark:text-gray-400 dark:hover:text-emerald-300"
                 >
-                  <MailIcon className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" />
+                  <MailIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#EA4335] dark:text-red-400" />
                   <span className="break-all leading-relaxed">{contact.email}</span>
                 </a>
               </li>
@@ -225,7 +225,7 @@ export default function Footer() {
           </div>
           <div className="relative h-64 w-full sm:h-72">
             <iframe
-              title="Bản đồ Trường Đại học Sư phạm – ĐHĐN"
+              title="Bản đồ Trường Đại học Sư phạm – Đại học Đà Nẵng"
               src={`https://www.google.com/maps?q=${contact.coords}&z=17&hl=vi&output=embed`}
               className="h-full w-full border-0 transition-[filter] duration-300 dark:invert dark:hue-rotate-180 dark:brightness-[0.95] dark:contrast-[1.05]"
               loading="lazy"
