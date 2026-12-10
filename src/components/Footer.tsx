@@ -8,7 +8,7 @@ const contact = {
   founded: '22-2-2002',
   meetingTime: '19h00 tối thứ 5 hằng tuần',
   venue: 'Sảnh nhà đa năng C3',
-  address: '459 Tôn Đức Thắng, Trường Đại học Sư phạm – Đại học Đà Nẵng',
+  address: '459 Tôn Đức Thắng, phường Hòa Khánh, thành phố Đà Nẵng',
   email: 'doicongtacxahoidhsp2526@gmail.com',
   tiktok: 'https://www.tiktok.com/@ctxhspdn2202?_t=ZS-8zy9MLrKmHc&_r=1',
   facebookName: 'Đội Công Tác Xã Hội - Trường Đại học Sư phạm - Đại học Đà Nẵng',
@@ -162,7 +162,12 @@ export default function Footer() {
                   className="flex items-start gap-2.5 text-gray-600 transition-colors hover:text-emerald-700 dark:text-gray-400 dark:hover:text-emerald-300"
                 >
                   <MailIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#EA4335] dark:text-red-400" />
-                  <span className="break-all leading-relaxed">{contact.email}</span>
+                  <span className="leading-relaxed">
+                    Email
+                    <span className="mt-0.5 block break-all text-xs text-gray-500 dark:text-gray-500">
+                      {contact.email}
+                    </span>
+                  </span>
                 </a>
               </li>
               <li>
