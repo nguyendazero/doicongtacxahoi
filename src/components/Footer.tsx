@@ -75,7 +75,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="TikTok Đội Công tác Xã hội"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 text-gray-600 transition-colors hover:border-amber-300 hover:text-amber-600 dark:border-gray-800 dark:text-gray-300 dark:hover:border-amber-700 dark:hover:text-amber-400"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 text-gray-900 transition-colors hover:border-gray-300 hover:text-gray-700 dark:border-gray-800 dark:text-white dark:hover:border-gray-600 dark:hover:text-gray-300"
               >
                 <TikTokIcon className="h-4 w-4" />
               </a>
@@ -84,14 +84,14 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook Đội Công tác Xã hội"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 text-gray-600 transition-colors hover:border-amber-300 hover:text-amber-600 dark:border-gray-800 dark:text-gray-300 dark:hover:border-amber-700 dark:hover:text-amber-400"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 text-[#1877F2] transition-colors hover:border-blue-300 hover:text-blue-700 dark:border-gray-800 dark:text-blue-400 dark:hover:border-blue-700 dark:hover:text-blue-300"
               >
                 <FacebookIcon className="h-4 w-4" />
               </a>
               <a
                 href={`mailto:${contact.email}`}
                 aria-label="Gửi email cho Đội"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 text-gray-600 transition-colors hover:border-amber-300 hover:text-amber-600 dark:border-gray-800 dark:text-gray-300 dark:hover:border-amber-700 dark:hover:text-amber-400"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 text-emerald-700 transition-colors hover:border-emerald-300 hover:text-emerald-600 dark:border-gray-800 dark:text-emerald-400 dark:hover:border-emerald-700 dark:hover:text-emerald-300"
               >
                 <MailIcon className="h-4 w-4" />
               </a>
@@ -112,9 +112,9 @@ export default function Footer() {
                   href={contact.map}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-start gap-3 text-gray-600 transition-colors hover:text-amber-700 dark:text-gray-400 dark:hover:text-amber-300"
+                  className="group flex items-start gap-3 text-gray-600 transition-colors hover:text-emerald-700 dark:text-gray-400 dark:hover:text-emerald-300"
                 >
-                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-900/25 dark:text-emerald-400">
+                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-900/25 dark:text-emerald-400">
                     <MapIcon className="h-4 w-4" />
                   </span>
                   <span>
@@ -140,7 +140,7 @@ export default function Footer() {
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="inline-flex items-center gap-1.5 text-gray-600 transition-colors hover:text-amber-700 dark:text-gray-400 dark:hover:text-amber-300"
+                    className="inline-flex items-center gap-1.5 text-gray-600 transition-colors hover:text-emerald-700 dark:text-gray-400 dark:hover:text-emerald-300"
                   >
                     <span className="h-1 w-1 rounded-full bg-amber-400" aria-hidden="true" />
                     {link.label}
@@ -159,9 +159,9 @@ export default function Footer() {
               <li>
                 <a
                   href={`mailto:${contact.email}`}
-                  className="flex items-start gap-2.5 text-gray-600 transition-colors hover:text-amber-700 dark:text-gray-400 dark:hover:text-amber-300"
+                  className="flex items-start gap-2.5 text-gray-600 transition-colors hover:text-emerald-700 dark:text-gray-400 dark:hover:text-emerald-300"
                 >
-                  <MailIcon className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
+                  <MailIcon className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" />
                   <span className="break-all leading-relaxed">{contact.email}</span>
                 </a>
               </li>
@@ -170,9 +170,9 @@ export default function Footer() {
                   href={contact.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start gap-2.5 text-gray-600 transition-colors hover:text-amber-700 dark:text-gray-400 dark:hover:text-amber-300"
+                  className="flex items-start gap-2.5 text-gray-600 transition-colors hover:text-emerald-700 dark:text-gray-400 dark:hover:text-emerald-300"
                 >
-                  <FacebookIcon className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
+                  <FacebookIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#1877F2] dark:text-blue-400" />
                   <span className="leading-relaxed">
                     Facebook
                     <span className="mt-0.5 block text-xs text-gray-500 dark:text-gray-500">
@@ -186,9 +186,9 @@ export default function Footer() {
                   href={contact.tiktok}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start gap-2.5 text-gray-600 transition-colors hover:text-amber-700 dark:text-gray-400 dark:hover:text-amber-300"
+                  className="flex items-start gap-2.5 text-gray-600 transition-colors hover:text-emerald-700 dark:text-gray-400 dark:hover:text-emerald-300"
                 >
-                  <TikTokIcon className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
+                  <TikTokIcon className="mt-0.5 h-4 w-4 shrink-0 text-gray-900 dark:text-white" />
                   <span className="leading-relaxed">
                     TikTok
                     <span className="mt-0.5 block text-xs text-gray-500 dark:text-gray-500">@ctxhspdn2202</span>
@@ -203,7 +203,7 @@ export default function Footer() {
         <div className="mt-12 overflow-hidden rounded-2xl border border-gray-200 bg-gray-50 dark:border-gray-800 dark:bg-gray-900/50">
           <div className="flex flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <div className="flex items-start gap-3">
-              <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600 dark:bg-amber-900/25 dark:text-amber-400">
+              <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-900/25 dark:text-emerald-400">
                 <MapPinIcon className="h-5 w-5" />
               </span>
               <div>
@@ -248,10 +248,8 @@ export default function Footer() {
             </p>
             <p className="mt-1.5 text-[11px] leading-relaxed text-gray-400 dark:text-gray-600">
               <span aria-hidden="true">✨</span> Một sản phẩm của cựu đội viên{' '}
-              <span className="font-semibold text-gray-500 dark:text-gray-400">
-                Nguyễn Đa Đa (Khóa 21)
-              </span>{' '}
-              — Trường Đại học Sư phạm, Đại học Đà Nẵng, nhân dịp kỷ niệm 25 năm thành lập Đội.
+              <span className="font-semibold text-gray-500 dark:text-gray-400">K21 ẩn danh</span>{' '}
+              — Nhân dịp kỷ niệm 25 năm thành lập Đội.
             </p>
           </div>
 
@@ -259,7 +257,7 @@ export default function Footer() {
             <button
               type="button"
               onClick={() => navigator.clipboard.writeText(window.location.href)}
-              className="inline-flex items-center gap-1.5 transition-colors hover:text-amber-600 dark:hover:text-amber-400"
+              className="inline-flex items-center gap-1.5 text-emerald-700 transition-colors hover:text-emerald-600 dark:text-emerald-400 dark:hover:text-emerald-300"
               aria-label="Sao chép liên kết trang"
             >
               <CopyIcon className="h-3.5 w-3.5" />
@@ -268,7 +266,7 @@ export default function Footer() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 transition-colors hover:text-amber-600 dark:hover:text-amber-400"
+              className="inline-flex items-center gap-1.5 text-emerald-700 transition-colors hover:text-emerald-600 dark:text-emerald-400 dark:hover:text-emerald-300"
               aria-label="In trang"
             >
               <PrintIcon className="h-3.5 w-3.5" />
@@ -278,7 +276,7 @@ export default function Footer() {
               href="https://github.com/nguyendazero/doicongtacxahoi"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 transition-colors hover:text-amber-600 dark:hover:text-amber-400"
+              className="inline-flex items-center gap-1.5 text-gray-900 transition-colors hover:text-gray-600 dark:text-white dark:hover:text-gray-300"
               aria-label="Mã nguồn trên GitHub"
             >
               <GitHubIcon className="h-4 w-4" />
@@ -300,7 +298,7 @@ interface ContactRowProps {
 function ContactRow({ icon, label, value }: ContactRowProps) {
   return (
     <li className="flex items-start gap-3">
-      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-600 dark:bg-amber-900/25 dark:text-amber-400">
+      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-900/25 dark:text-emerald-400">
         {icon}
       </span>
       <span>
