@@ -73,8 +73,9 @@ export default function GallerySection() {
           </h2>
 
           <p className="mx-auto max-w-2xl text-lg leading-relaxed text-gray-600 dark:text-gray-300">
-            Tổng hợp {galleryImages.length} bức ảnh qua các chặng đường: hoạt động tình nguyện,
-            sinh hoạt đội, Ban Chủ nhiệm và những khoảnh khắc tập thể.
+            Tổng hợp một vài bức ảnh qua các chặng đường: hoạt động tình nguyện, sinh hoạt đội,
+            Ban Chủ nhiệm và những khoảnh khắc tập thể. Thư viện sẽ được cập nhật thêm khi có
+            những sự kiện mới diễn ra.
           </p>
 
           <div className="mt-8 flex items-center justify-center gap-4" aria-hidden="true">
